@@ -1,5 +1,37 @@
 [
   {
+    "version": "4.21.1",
+    "date": "2026-11-30",
+    "items": [
+      "Fixed a crash when closing the new task dialog, after saving or cancelling a task or subtask, in accounts that have labels (for example Nextcloud).",
+      "Fixed a similar problem after deleting a reminder in the new task dialog.",
+      "Removed a warning shown at startup for the local account."
+    ]
+  },
+  {
+    "version": "4.21.0",
+    "date": "2026-11-24",
+    "items": [
+      "Added offline support for CalDAV and Nextcloud: tasks, sections and calendars can be created, edited, completed, moved and deleted without a connection, and are sent on the next sync.",
+      "Added offline support for Nextcloud Deck: cards, stacks and boards work without a connection, including moving cards between boards.",
+      "Added client certificate (mTLS) authentication for CalDAV and Nextcloud, with .pem and .p12/.pfx files.",
+      "Attachments are now copied into Planify's data folder, so they keep opening after the original file is moved or deleted. Files can also be attached while creating a task.",
+      "Added dragging tasks in All Tasks onto sidebar lists and onto other tasks to make them subtasks.",
+      "Added sort and filter options to the Label view.",
+      "Added sorting by deadline in projects, Today, Scheduled, filters and labels.",
+      "Added setting a deadline on multiple selected tasks.",
+      "Recurring tasks now move their deadline to the next occurrence, keeping the same distance from the date.",
+      "Tasks with only a deadline now appear on their deadline day in Scheduled.",
+      "Added an option to delete all completed tasks in a project.",
+      "Added an optional \"Use Adwaita Colors\" switch in Appearance.",
+      "Added choosing the color when creating a label from the label picker.",
+      "New projects remember whether the last one used an emoji or the progress icon.",
+      "Quick Find shows completed tasks separately, after the other results.",
+      "Backups now include preferences, and Today and Scheduled sort by due date by default.",
+      "Reminders on recurring tasks are kept after they fire, so the next occurrences notify too."
+    ]
+  },
+  {
     "version": "4.20.0",
     "date": "2026-09-10",
     "items": [
