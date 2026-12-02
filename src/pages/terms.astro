@@ -1,0 +1,118 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SectionContainer from "@/components/SectionContainer.astro";
+import { Icon } from "astro-icon/components";
+
+const lastUpdated = "November 30, 2026";
+---
+
+<Layout
+  title="Planify Terms of Service"
+  description="The terms for using Planify, a free and open source task manager for GNU/Linux."
+>
+  <SectionContainer class="py-16 md:py-24 px-4">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+          Terms of Service
+        </h1>
+
+        <p class="text-lg text-gray-600 dark:text-gray-400">
+          Planify is free and open source software.
+        </p>
+
+        <p class="text-sm text-gray-500 dark:text-gray-500 mt-4">
+          Last updated: {lastUpdated}
+        </p>
+      </div>
+
+      <div class="bg-blue-50 dark:bg-blue-900/20 border-2 border-blue-200 dark:border-blue-800 rounded-xl p-6 mb-12">
+        <h2 class="text-xl font-bold text-blue-900 dark:text-blue-300 mb-3 flex items-center gap-2">
+          <Icon name="sparkles-2" class="w-5 h-5" />
+          TL;DR
+        </h2>
+        <p class="text-blue-800 dark:text-blue-200 text-lg leading-relaxed">
+          Planify is free to use, modify and share under the GPL-3.0 license. It runs on your computer and is provided as is. When you connect a service such as Todoist, Nextcloud or Google Tasks, that service's own terms also apply.
+        </p>
+      </div>
+
+      <div class="prose prose-lg dark:prose-invert max-w-none">
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">1. About these terms</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            These terms apply to the Planify desktop application and to this website (useplanify.com). By installing or using Planify you agree to them. If you don't agree, don't use Planify.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">2. License</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            Planify is free and open source software released under the <a href="https://www.gnu.org/licenses/gpl-3.0.html" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">GNU General Public License v3.0</a>. You may use, study, modify and share it under the conditions of that license. The source code is available on <a href="https://github.com/alainm23/planify" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">GitHub</a>. If these terms and the GPL-3.0 conflict, the GPL-3.0 prevails for the software.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">3. No account with us</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            Planify doesn't require an account with us and we don't run servers for the app. Your data is stored on your device or in the accounts you connect. How we handle data is described in the <a href="/privacy-policy" class="text-blue-600 dark:text-blue-400 hover:underline">Privacy Policy</a>.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">4. Third-party services</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            Planify can connect to services that are not run by us, such as Todoist, Nextcloud and other CalDAV servers, and Google Tasks. Connecting them is optional. When you do:
+          </p>
+          <ul class="space-y-2 text-gray-700 dark:text-gray-300">
+            <li>• You are responsible for your accounts with those services and for following their terms, for example the <a href="https://policies.google.com/terms" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">Google Terms of Service</a> and the <a href="https://doist.com/terms-of-service" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">Todoist Terms of Service</a>.</li>
+            <li>• Planify acts on your behalf only when you ask it to: it reads, creates, edits, moves and deletes your tasks in that service as you use the app.</li>
+            <li>• We are not responsible for the availability, changes or limits of those services.</li>
+            <li>• Planify is not affiliated with, endorsed by or sponsored by Google, Doist or Nextcloud. Their names are trademarks of their owners.</li>
+          </ul>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">5. Acceptable use</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            Don't use Planify to break the law, to access accounts or data you are not allowed to access, or to abuse the services it connects to.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">6. Your data and backups</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            You own your data. Because it lives on your device and in your own accounts, you are responsible for keeping backups. Planify includes a backup feature to help with this.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">7. No warranty</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            Planify is provided "as is", without warranty of any kind, as described in sections 15 and 16 of the GPL-3.0. We don't guarantee that it will be free of errors, that sync will always work, or that data won't be lost.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">8. Limitation of liability</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            To the extent permitted by law, the authors and contributors of Planify are not liable for any damages arising from using or being unable to use Planify, including loss of data.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">9. Changes</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            We may update these terms. The date at the top of this page shows the latest version. Continuing to use Planify after a change means you accept the new terms.
+          </p>
+        </section>
+
+        <section class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">10. Contact</h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed">
+            Questions about these terms: <a href="mailto:alainmh23@gmail.com" class="text-blue-600 dark:text-blue-400 hover:underline">alainmh23@gmail.com</a> or <a href="https://github.com/alainm23/planify/discussions" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">GitHub Discussions</a>.
+          </p>
+        </section>
+      </div>
+    </div>
+  </SectionContainer>
+</Layout>

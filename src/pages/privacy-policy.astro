@@ -3,12 +3,12 @@ import Layout from "@/layouts/Layout.astro";
 import SectionContainer from "@/components/SectionContainer.astro";
 import { Icon } from "astro-icon/components";
 
-const lastUpdated = "November 21, 2025";
+const lastUpdated = "November 30, 2026";
 ---
 
 <Layout
   title="Planify Privacy Policy - Your Data, Your Control"
-  description="Planify respects your privacy. We don't collect any personal data. All your information stays on your device or in your own cloud accounts."
+  description="Planify respects your privacy. We don't collect any personal data. All your information stays on your device or in your own cloud accounts (Todoist, Nextcloud/CalDAV or Google Tasks)."
 >
   <!-- Hero -->
   <SectionContainer class="py-16 md:py-24 px-4">
@@ -39,7 +39,7 @@ const lastUpdated = "November 21, 2025";
           TL;DR
         </h2>
         <p class="text-blue-800 dark:text-blue-200 text-lg leading-relaxed">
-          Planify is a desktop application that runs entirely on your computer. We don't have servers, we don't collect data, and we don't track you. Everything stays on your device or in your own cloud accounts (Todoist/Nextcloud).
+          Planify is a desktop application that runs entirely on your computer. We don't have servers, we don't collect data, and we don't track you in the app. Everything stays on your device or in your own cloud accounts (Todoist, Nextcloud/CalDAV or Google Tasks).
         </p>
       </div>
 
@@ -56,8 +56,8 @@ const lastUpdated = "November 21, 2025";
           </p>
           <ul class="space-y-2 text-gray-700 dark:text-gray-300">
             <li>✓ No servers to send data to</li>
-            <li>✓ No personal information collected (name, email, phone)</li>
-            <li>✓ No usage analytics or tracking</li>
+            <li>✓ No personal information sent to us (name, email, phone). Account details you connect, such as your email address, stay on your device</li>
+            <li>✓ No usage analytics or tracking in the app</li>
             <li>✓ No crash reports sent anywhere</li>
             <li>✓ No advertising or identifiers</li>
           </ul>
@@ -91,7 +91,52 @@ const lastUpdated = "November 21, 2025";
                 If you enable Nextcloud or CalDAV sync, your data is stored on your own server. You have complete control.
               </p>
             </div>
+            <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+              <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Google Tasks (Optional)</h3>
+              <p class="text-gray-700 dark:text-gray-300 text-sm">
+                If you connect a Google account, your tasks are stored in your Google account and a copy is kept on your device. See <a href="#google-user-data" class="text-blue-600 dark:text-blue-400 hover:underline">Google User Data</a> below and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">Google's Privacy Policy</a>.
+              </p>
+            </div>
           </div>
+        </section>
+
+        <!-- Google User Data -->
+        <section id="google-user-data" class="mb-10">
+          <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+            <Icon name="shield-tick" class="w-6 h-6 text-blue-600 dark:text-blue-400" />
+            Google User Data
+          </h2>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            Connecting Google Tasks is optional. When you sign in with Google, Planify asks for these permissions:
+          </p>
+          <ul class="space-y-2 text-gray-700 dark:text-gray-300 mb-4">
+            <li>• <strong>Google Tasks</strong> (<code>https://www.googleapis.com/auth/tasks</code>): to read your task lists and tasks (title, notes, due date, completion status, subtasks and order) and to create, edit, complete, move and delete them when you do so in Planify.</li>
+            <li>• <strong>Email address and basic profile</strong> (name and profile picture): to show which Google account is connected in Planify's Preferences and to avoid adding the same account twice.</li>
+          </ul>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">How it is used</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            Your Google data is only used to show your tasks in Planify and keep them in sync with Google Tasks. It is not used for advertising, analytics, profiling or any other purpose, and nobody reads it.
+          </p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">How it is stored</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            Your task lists, tasks, account details and the access tokens issued by Google are stored only on your computer, in Planify's local database. Planify talks directly to Google's servers over an encrypted connection. Your Google data never passes through any server of ours, because we don't have one.
+          </p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">How it is shared</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            We don't share, sell or transfer your Google data to anyone.
+          </p>
+
+          <h3 class="text-lg font-semibold text-gray-900 dark:text-white mb-2">How to remove it</h3>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+            Remove the account in Planify (Preferences → Accounts) to delete its tasks and tokens from your device. You can also revoke Planify's access at any time from your <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">Google Account permissions</a>.
+          </p>
+
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+            Planify's use and transfer of information received from Google APIs to any other app will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-blue-600 dark:text-blue-400 hover:underline">Google API Services User Data Policy</a>, including the Limited Use requirements.
+          </p>
         </section>
 
         <!-- Third Parties -->
@@ -106,9 +151,13 @@ const lastUpdated = "November 21, 2025";
           <ul class="space-y-2 text-gray-700 dark:text-gray-300 mt-4">
             <li>• Todoist API (only if you choose to enable Todoist sync)</li>
             <li>• Your Nextcloud/CalDAV server (only if you choose to enable CalDAV sync)</li>
+            <li>• Google sign-in and the Google Tasks API (only if you choose to connect a Google account)</li>
           </ul>
           <p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
             These connections are encrypted, optional, and only occur when you explicitly enable them. Your data goes directly from your computer to your chosen service.
+          </p>
+          <p class="text-gray-700 dark:text-gray-300 leading-relaxed mt-4">
+            This website (useplanify.com) uses DataFast to count visits. That only applies to the website, not to the Planify app.
           </p>
         </section>
 
