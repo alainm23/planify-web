@@ -6,7 +6,7 @@ import { Icon } from "astro-icon/components";
 
 <Layout
   title="Planify CLI - Manage Tasks from the Command Line"
-  description="Add, list, and update tasks directly from your terminal. Perfect for scripting, voice assistants, and automation."
+  description="Add, list, update and delete tasks directly from your terminal. Perfect for scripting, voice assistants, and automation."
 >
   <!-- Hero -->
   <SectionContainer class="py-16 md:py-24 px-4">
@@ -108,6 +108,11 @@ import { Icon } from "astro-icon/components";
                     <td class="py-2 pr-4 font-mono text-xs">--section</td>
                     <td class="py-2 pr-4 font-mono text-xs">-s</td>
                     <td class="py-2">Section name</td>
+                  </tr>
+                  <tr class="border-b border-gray-100 dark:border-gray-700/50">
+                    <td class="py-2 pr-4 font-mono text-xs">--section-id</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-S</td>
+                    <td class="py-2">Section ID (preferred over name)</td>
                   </tr>
                   <tr class="border-b border-gray-100 dark:border-gray-700/50">
                     <td class="py-2 pr-4 font-mono text-xs">--priority</td>
@@ -241,6 +246,26 @@ import { Icon } from "astro-icon/components";
                     <td class="py-2">Move to project by name</td>
                   </tr>
                   <tr class="border-b border-gray-100 dark:border-gray-700/50">
+                    <td class="py-2 pr-4 font-mono text-xs">--project-id</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-i</td>
+                    <td class="py-2">Move to project by ID (preferred over name)</td>
+                  </tr>
+                  <tr class="border-b border-gray-100 dark:border-gray-700/50">
+                    <td class="py-2 pr-4 font-mono text-xs">--section</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-s</td>
+                    <td class="py-2">Move to section by name</td>
+                  </tr>
+                  <tr class="border-b border-gray-100 dark:border-gray-700/50">
+                    <td class="py-2 pr-4 font-mono text-xs">--section-id</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-S</td>
+                    <td class="py-2">Move to section by ID (preferred over name)</td>
+                  </tr>
+                  <tr class="border-b border-gray-100 dark:border-gray-700/50">
+                    <td class="py-2 pr-4 font-mono text-xs">--parent-id</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-a</td>
+                    <td class="py-2">New parent task ID (makes it a subtask)</td>
+                  </tr>
+                  <tr class="border-b border-gray-100 dark:border-gray-700/50">
                     <td class="py-2 pr-4 font-mono text-xs">--priority</td>
                     <td class="py-2 pr-4 font-mono text-xs">-P</td>
                     <td class="py-2">1 = high, 2 = medium, 3 = low, 4 = none</td>
@@ -264,6 +289,58 @@ import { Icon } from "astro-icon/components";
                     <td class="py-2 pr-4 font-mono text-xs">--pin</td>
                     <td class="py-2 pr-4"></td>
                     <td class="py-2">Pin/unpin the task (true/false)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <p class="text-gray-600 dark:text-gray-400 text-sm mt-3">
+              Only the options you pass are changed. In synced accounts, moving a task to another project only changes it in Planify for now.
+            </p>
+          </div>
+
+          <!-- Delete -->
+          <div class="bg-gray-50 dark:bg-gray-800 rounded-xl p-6 border border-gray-200 dark:border-gray-700">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-8 h-8 bg-red-600 rounded-lg flex items-center justify-center">
+                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900 dark:text-white">delete</h3>
+              <span class="text-sm text-gray-500 dark:text-gray-400">Delete a task, section or project</span>
+            </div>
+
+            <p class="text-gray-700 dark:text-gray-300 text-sm mb-4">
+              Pass exactly one of the options below. Deleting a task also deletes its subtasks, and deleting a section or project deletes everything in it. The Inbox can't be deleted.
+            </p>
+
+            <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4"><code>planify-cli delete --task-id "abc123"</code></pre>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm">
+                <thead>
+                  <tr class="text-left text-gray-500 dark:text-gray-400 border-b border-gray-200 dark:border-gray-700">
+                    <th class="pb-2 pr-4">Option</th>
+                    <th class="pb-2 pr-4">Short</th>
+                    <th class="pb-2">Description</th>
+                  </tr>
+                </thead>
+                <tbody class="text-gray-700 dark:text-gray-300">
+                  <tr class="border-b border-gray-100 dark:border-gray-700/50">
+                    <td class="py-2 pr-4 font-mono text-xs">--task-id</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-t</td>
+                    <td class="py-2">Task ID to delete</td>
+                  </tr>
+                  <tr class="border-b border-gray-100 dark:border-gray-700/50">
+                    <td class="py-2 pr-4 font-mono text-xs">--section-id</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-S</td>
+                    <td class="py-2">Section ID to delete</td>
+                  </tr>
+                  <tr>
+                    <td class="py-2 pr-4 font-mono text-xs">--project-id</td>
+                    <td class="py-2 pr-4 font-mono text-xs">-i</td>
+                    <td class="py-2">Project ID to delete</td>
                   </tr>
                 </tbody>
               </table>
@@ -338,6 +415,17 @@ import { Icon } from "astro-icon/components";
           </div>
 
           <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Add a task and edit it using its ID</h3>
+            <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code>TASK_ID=$(planify-cli add -c "Call the bank" | jq -r .task.id)
+planify-cli update --task-id "$TASK_ID" --due 2025-04-12 --pin true</code></pre>
+          </div>
+
+          <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
+            <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Delete a project</h3>
+            <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code>planify-cli delete --project-id "def456"</code></pre>
+          </div>
+
+          <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4">
             <h3 class="font-semibold text-gray-900 dark:text-white mb-2">Voice-to-task with a script</h3>
             <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code>#!/bin/bash
 # Record audio, transcribe with Whisper, add as task
@@ -359,13 +447,28 @@ planify-cli backup | jq '.items | length'
         </div>
       </section>
 
+      <!-- Sync -->
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+          Synced Accounts
+        </h2>
+        <p class="text-gray-700 dark:text-gray-300 mb-4">
+          Tasks you add, update or delete with the CLI are sent to their account (Todoist, Nextcloud, Nextcloud Deck or CalDAV) right away, just like in the app.
+          When there's no connection, the change is saved in Planify and sent on the next sync, and the CLI tells you so.
+        </p>
+        <p class="text-gray-700 dark:text-gray-300">
+          If Planify is open, it shows the changes immediately.
+        </p>
+      </section>
+
       <!-- Output -->
       <section>
         <h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-4">
           Output Format
         </h2>
         <p class="text-gray-700 dark:text-gray-300 mb-4">
-          All commands return JSON output, making it easy to pipe into other tools like <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">jq</code>.
+          <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">add</code>, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">update</code>, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">list</code>, <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">list-projects</code> and <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">backup</code> print JSON, making it easy to pipe into other tools like <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">jq</code>.
+          <code class="bg-gray-100 dark:bg-gray-800 px-1.5 py-0.5 rounded text-sm">delete</code> prints a short confirmation. Errors, messages and logs go to stderr, so they never mix with the JSON.
         </p>
         <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code>planify-cli list-projects | jq '.[].name'</code></pre>
       </section>
