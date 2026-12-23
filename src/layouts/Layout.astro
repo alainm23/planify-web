@@ -52,9 +52,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
   <body class="relative text-black dark:text-white">
     <div
-      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-gray-50 dark:bg-gray-950
-      bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(217,216,255,0.5),rgba(255,255,255,0.9))]
-      dark:bg-[radial-gradient(ellipse_80%_80%_at_50%_-20%,rgba(120,119,198,0.3),rgba(255,255,255,0))]"
+      class="absolute top-0 bottom-0 z-[-2] min-h-screen w-full bg-[#fafafb] dark:bg-[#1d1d20]"
     >
     </div>
     <Header />
@@ -79,6 +77,63 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
         overscroll-behavior: none;
       }
 
+      .btn-primary,
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.5rem;
+        border-radius: 9999px;
+        font-weight: 600;
+        transition: background-color 0.15s ease;
+      }
+      .btn-primary {
+        background-color: #3584e4;
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background-color: #1c71d8;
+      }
+      .btn-secondary {
+        background-color: rgba(0, 0, 0, 0.06);
+        color: #1e1e20;
+      }
+      .btn-secondary:hover {
+        background-color: rgba(0, 0, 0, 0.1);
+      }
+      .dark .btn-secondary {
+        background-color: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      .dark .btn-secondary:hover {
+        background-color: rgba(255, 255, 255, 0.15);
+      }
+      .card {
+        background-color: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 14px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      }
+      .dark .card {
+        background-color: #2e2e32;
+        border-color: rgba(255, 255, 255, 0.08);
+        box-shadow: none;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        border-radius: 9999px;
+        background-color: rgba(53, 132, 228, 0.1);
+        color: #1c71d8;
+        font-size: 0.875rem;
+        font-weight: 500;
+      }
+      .dark .chip {
+        background-color: rgba(53, 132, 228, 0.2);
+        color: #99c1f1;
+      }
       @media (prefers-reduced-motion: reduce) {
         html {
           scroll-behavior: auto;

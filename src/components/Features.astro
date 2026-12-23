@@ -1,74 +1,128 @@
 ---
-import { Icon } from "astro-icon/components";
+import statsData from "@/data/stats.json";
 
-const FEATURES = [
+type Feature = {
+  eyebrow: string;
+  title: string;
+  description: string;
+  media: { type: "image" | "video"; src: string; alt: string };
+  chips?: string[];
+  keys?: string[];
+};
+
+const FEATURES: Feature[] = [
   {
-    title: "Modern GTK4 Interface",
+    eyebrow: "Sync",
+    title: "Works offline. Syncs when you're back.",
     description:
-      "Built with GTK4 and libadwaita for a native GNU/Linux experience. Clean, intuitive design with seamless dark mode integration. Lightning-fast performance that respects your system resources.",
-    icon: "sparkles-2",
-    color: "from-purple-500 to-pink-500",
+      "Keep your tasks on this computer or connect your accounts. Use several at once and Planify keeps everything up to date in the background.",
+    media: { type: "image", src: "/features/sync.png", alt: "Planify sync accounts" },
+    chips: ["Todoist", "Nextcloud", "CalDAV"],
   },
   {
-    title: "Drag & Drop Everything",
+    eyebrow: "Quick Add",
+    title: "Type it like you think it",
     description:
-      "Organize effortlessly with natural gestures. Drag tasks between projects, create sub-projects, convert tasks to subtasks, and reorder with smooth animations. The Magic Button makes adding tasks exactly where you want them a breeze.",
-    icon: "wand",
-    color: "from-blue-500 to-cyan-500",
+      "Write \"Call mom tomorrow at 5pm #Family @phone !1\" and Planify sets the date, project, label and priority for you. Open it from anywhere with a global shortcut.",
+    media: { type: "video", src: "/blog/4.16.0/natural-date.mp4", alt: "Natural language dates in Quick Add" },
   },
   {
-    title: "Cloud Sync & Privacy",
+    eyebrow: "Drag and drop",
+    title: "Organize by moving things",
     description:
-      "Full synchronization with Todoist, Google Tasks and Nextcloud/CalDAV servers (Radicale, Baïkal). Work offline and sync when you're back online. Multiple accounts supported. Your data, your choice.",
-    icon: "shield-tick",
-    color: "from-green-500 to-emerald-500",
+      "Drag tasks between projects and sections, turn them into subtasks or reorder your board. Drop the Magic Button exactly where the new task should go.",
+    media: { type: "video", src: "/features/dnd.mp4", alt: "Dragging tasks in the board view" },
   },
   {
-    title: "Smart Organization",
+    eyebrow: "Keyboard and windows",
+    title: "Fast, the way you work",
     description:
-      "Sections, labels, priorities, and custom filters. Board view for visual planning. Calendar integration to see your schedule. Progress tracking for projects. Find anything instantly with powerful search.",
-    icon: "file-text",
-    color: "from-orange-500 to-red-500",
+      "Select, move and undo without touching the mouse. Open projects in their own windows and keep what you need side by side.",
+    media: { type: "video", src: "/blog/4.22.0/keyboard.mp4", alt: "Keyboard navigation in Planify" },
+    keys: ["Ctrl+A", "Alt+↑↓", "Ctrl+Z"],
   },
   {
-    title: "Rich Task Details",
+    eyebrow: "Reminders and calendar",
+    title: "Never miss what matters",
     description:
-      "Markdown support in titles and descriptions. Multiple reminders per task. Recurring tasks with flexible patterns. File attachments and links. Notes, priorities, and deadlines—all in one place.",
-    icon: "file-text",
-    color: "from-indigo-500 to-purple-500",
-  },
-  {
-    title: "Quick Add & Shortcuts",
-    description:
-      "Add tasks from anywhere with a global keyboard shortcut. Natural language date parsing in English and Spanish. Use @ for labels, # for projects, ! for priorities. Keep adding mode for rapid task entry.",
-    icon: "sparkles-2",
-    color: "from-teal-500 to-blue-500",
+      "Add as many reminders as you need, set recurring tasks and see your calendar events next to your day.",
+    media: { type: "image", src: "/blog/4.16.0/event-detail.png", alt: "Calendar events in Planify" },
   },
 ];
----
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+const MORE = [
+  { title: "Markdown notes", description: "Format descriptions and notes." },
+  { title: "Change history", description: "See what changed and when." },
+  { title: "Productivity goals", description: "Track your daily progress." },
+  { title: "Command line", description: "Add tasks from your terminal." },
+  { title: "Backups", description: "Export and restore everything." },
+  { title: "Labels and filters", description: "Find any task in seconds." },
+  { title: "Export", description: "Take your data anywhere." },
+  { title: `${statsData.languages}+ languages`, description: "Translated by the community." },
+];
+---
+<div class="space-y-24 md:space-y-32">
   {
-    FEATURES.map(({ title, description, icon, color }) => (
-      <article class="group relative">
-        <div class="relative p-8 bg-white dark:bg-gray-800 rounded-2xl shadow-lg border border-gray-100 dark:border-gray-700 transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-gray-200 dark:hover:border-gray-600 h-full flex flex-col">
-          {/* Icon with gradient background */}
-          <div class={`inline-flex items-center justify-center w-16 h-16 rounded-xl bg-gradient-to-br ${color} mb-6 shadow-lg`}>
-            <Icon name={icon} class="w-8 h-8 text-white" />
-          </div>
-          
-          {/* Content */}
-          <h3 class="text-xl font-bold text-gray-900 dark:text-white mb-4 group-hover:text-gray-700 dark:group-hover:text-gray-200 transition-colors">
-            {title}
-          </h3>
-          <p class="text-gray-600 dark:text-gray-400 leading-relaxed">
-            {description}
+    FEATURES.map((feature, i) => (
+      <article class="grid md:grid-cols-2 gap-10 md:gap-16 items-center">
+        <div class:list={[i % 2 === 1 && "md:order-2"]}>
+          <p class="text-sm font-semibold uppercase tracking-wider text-[#3584e4]">
+            {feature.eyebrow}
           </p>
-          
-          {/* Subtle hover effect */}
-          <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-transparent to-gray-50 dark:to-gray-700/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+          <h3 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-[#1e1e20] dark:text-white">
+            {feature.title}
+          </h3>
+          <p class="mt-4 text-lg leading-relaxed text-[#1e1e20]/70 dark:text-white/70">
+            {feature.description}
+          </p>
+          {feature.chips && (
+            <div class="mt-6 flex flex-wrap gap-2">
+              {feature.chips.map((chip) => (
+                <span class="chip">{chip}</span>
+              ))}
+            </div>
+          )}
+          {feature.keys && (
+            <div class="mt-6 flex flex-wrap gap-2">
+              {feature.keys.map((key) => (
+                <kbd class="chip font-mono text-sm">{key}</kbd>
+              ))}
+            </div>
+          )}
+        </div>
+        <div class="card overflow-hidden">
+          {feature.media.type === "video" ? (
+            <video
+              class="w-full"
+              src={feature.media.src}
+              aria-label={feature.media.alt}
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+            />
+          ) : (
+            <img class="w-full" src={feature.media.src} alt={feature.media.alt} loading="lazy" />
+          )}
         </div>
       </article>
     ))
   }
+
+  <div>
+    <h3 class="text-3xl font-bold tracking-tight text-center text-[#1e1e20] dark:text-white">
+      And much more
+    </h3>
+    <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4">
+      {
+        MORE.map(({ title, description }) => (
+          <div class="card p-5">
+            <p class="font-semibold text-[#1e1e20] dark:text-white">{title}</p>
+            <p class="mt-1 text-sm text-[#1e1e20]/60 dark:text-white/60">{description}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
 </div>
