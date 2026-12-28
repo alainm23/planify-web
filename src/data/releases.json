@@ -1,5 +1,29 @@
 [
   {
+    "version": "4.22.1",
+    "date": "2026-10-13",
+    "items": [
+      "Sorting tasks by name is much faster. With 10,000 tasks it went from about 530 ms to 13 ms.",
+      "The window keeps its minimum width when using large text or a bigger font size.",
+      "The main menu, tooltips and keyboard shortcuts follow the GNOME conventions more closely. Ctrl+? opens the keyboard shortcuts."
+    ]
+  },
+  {
+    "version": "4.22.0",
+    "date": "2026-12-23",
+    "items": [
+      "Today, Scheduled, filters, labels and projects can be opened in their own window. Ctrl+W closes them.",
+      "New keyboard shortcuts: Ctrl+A selects all tasks in a project, Shift+click selects a range, Ctrl+Z undoes deleting a task, Alt+Up and Alt+Down move the focused task, and the arrow keys move between tasks.",
+      "Moving a task lets you pick a section of the destination project, also with several tasks selected.",
+      "Projects, labels and sections can use any custom color, except on Todoist.",
+      "Deadlines on CalDAV and Nextcloud tasks now sync with the server.",
+      "Tasks added or edited with planify-cli are sent to the server and show up in the open window right away.",
+      "Quick Add removes a detected date from the task title, so \"Buy milk tomorrow\" becomes \"Buy milk\", and now recognizes weekdays such as \"next monday at 3pm\".",
+      "New \"Remove Unused Labels\" action in the Labels view.",
+      "Clicking a reminder notification opens its task."
+    ]
+  },
+  {
     "version": "4.21.3",
     "date": "2026-12-08",
     "items": [
