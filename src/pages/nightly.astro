@@ -1,0 +1,93 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import SectionContainer from "@/components/SectionContainer.astro";
+
+const REPO_URL = "https://alainm23.github.io/planify/index.flatpakrepo";
+const APP_ID = "io.github.alainm23.planify.Devel";
+---
+
+<Layout
+  title="Planify Nightly - Try What's Coming Next"
+  description="Install the nightly build of Planify, built automatically from the main branch. It runs next to the stable version and keeps its own data."
+>
+  <SectionContainer class="py-16 md:py-24 px-4">
+    <div class="max-w-3xl mx-auto">
+      <div class="text-center mb-12">
+        <img
+          src="/planify-devel.svg"
+          alt="Planify Devel icon"
+          width="96"
+          height="96"
+          class="mx-auto mb-8"
+        />
+        <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-[#1e1e20] dark:text-white mb-4">
+          Planify Nightly
+        </h1>
+        <p class="text-lg text-[#1e1e20]/70 dark:text-white/70 max-w-2xl mx-auto">
+          Try new features and fixes before they're released. The nightly build is made automatically
+          from every change to the main branch.
+        </p>
+      </div>
+
+      <section class="card p-6 mb-12">
+        <h2 class="text-xl font-bold text-[#1e1e20] dark:text-white mb-3">Before you install</h2>
+        <ul class="space-y-2 text-[#1e1e20]/80 dark:text-white/80 list-disc pl-5">
+          <li>It can have bugs or unfinished features. For your daily tasks, use the stable version from Flathub.</li>
+          <li>
+            It installs as a separate app, <strong>Planify Devel</strong>, next to the stable one. It keeps its own
+            data and settings, so it won't touch your stable tasks.
+          </li>
+          <li>
+            If you connect an account (Todoist, Nextcloud or CalDAV), changes you make in the nightly are synced to
+            that account like in any other app.
+          </li>
+        </ul>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-[#1e1e20] dark:text-white mb-4">Install</h2>
+        <p class="text-[#1e1e20]/80 dark:text-white/80 mb-4">
+          Add the nightly repository once, then install the app. You need Flatpak and the Flathub repository,
+          which provides the GNOME runtime.
+        </p>
+        <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm mb-4"><code>flatpak remote-add --user --if-not-exists planify-nightly {REPO_URL}
+flatpak install --user planify-nightly {APP_ID}</code></pre>
+        <p class="text-[#1e1e20]/80 dark:text-white/80">
+          Or open <a href={REPO_URL} class="text-[#3584e4] hover:underline">the repository file</a> with GNOME Software
+          or KDE Discover to add it from there.
+        </p>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-[#1e1e20] dark:text-white mb-4">Update</h2>
+        <p class="text-[#1e1e20]/80 dark:text-white/80 mb-4">
+          New builds arrive like any other Flatpak update, from your software center or with:
+        </p>
+        <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code>flatpak update --user {APP_ID}</code></pre>
+      </section>
+
+      <section class="mb-12">
+        <h2 class="text-2xl font-bold text-[#1e1e20] dark:text-white mb-4">Report a problem</h2>
+        <p class="text-[#1e1e20]/80 dark:text-white/80 mb-4">
+          Found a bug? Please <a href="https://github.com/alainm23/planify/issues" target="_blank" rel="noopener noreferrer" class="text-[#3584e4] hover:underline">open an issue on GitHub</a>
+          and mention that you use the nightly build.
+        </p>
+        <p class="text-[#1e1e20]/80 dark:text-white/80">
+          The version in <strong>About Planify</strong> includes the commit it was built from, for example
+          <code class="bg-black/5 dark:bg-white/10 px-1.5 py-0.5 rounded text-sm">4.22.1-a1b2c3d</code>. In the
+          Troubleshooting section of that dialog you can copy the debug information and paste it into the issue.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-[#1e1e20] dark:text-white mb-4">Uninstall</h2>
+        <pre class="bg-gray-900 text-gray-100 rounded-lg p-4 overflow-x-auto text-sm"><code>flatpak uninstall --user --delete-data {APP_ID}
+flatpak remote-delete --user planify-nightly</code></pre>
+        <p class="text-[#1e1e20]/80 dark:text-white/80 mt-4">
+          <code class="bg-black/5 dark:bg-white/10 px-1.5 py-0.5 rounded text-sm">--delete-data</code> removes the
+          nightly's tasks and settings. Leave it out to keep them. Your stable Planify isn't affected either way.
+        </p>
+      </section>
+    </div>
+  </SectionContainer>
+</Layout>
