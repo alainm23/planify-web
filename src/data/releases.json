@@ -1,803 +1,1481 @@
 [
   {
     "version": "4.22.1",
-    "date": "2026-10-13",
-    "items": [
-      "Sorting tasks by name is much faster. With 10,000 tasks it went from about 530 ms to 13 ms.",
-      "The window keeps its minimum width when using large text or a bigger font size.",
-      "The main menu, tooltips and keyboard shortcuts follow the GNOME conventions more closely. Ctrl+? opens the keyboard shortcuts."
+    "date": "2026-12-25",
+    "summary": [
+      "Planify 4.22.1 fixes several Todoist sync issues, speeds up sorting tasks by name and keeps the window usable with large text."
+    ],
+    "sections": [
+      {
+        "title": "Improvements",
+        "items": [
+          "Sorting tasks by name is much faster. With 10,000 tasks it went from about 530 ms to 13 ms.",
+          "The window keeps its minimum width when using large text or a bigger font size.",
+          "The main menu, tooltips and keyboard shortcuts follow the GNOME conventions more closely. Ctrl+? opens the keyboard shortcuts."
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Todoist: tasks added offline in a new section no longer show up twice after syncing.",
+          "Todoist: open sections no longer fold themselves on sync.",
+          "Todoist: deleted projects no longer come back without a name until the next restart.",
+          "Reminders saved in the database are no longer registered twice.",
+          "CalDAV: picking only a date for an imported deadline now keeps it as a date, without a time.",
+          "Fixed an overflow in the preferences."
+        ]
+      }
     ]
   },
   {
     "version": "4.22.0",
     "date": "2026-12-23",
-    "items": [
-      "Today, Scheduled, filters, labels and projects can be opened in their own window. Ctrl+W closes them.",
-      "New keyboard shortcuts: Ctrl+A selects all tasks in a project, Shift+click selects a range, Ctrl+Z undoes deleting a task, Alt+Up and Alt+Down move the focused task, and the arrow keys move between tasks.",
-      "Moving a task lets you pick a section of the destination project, also with several tasks selected.",
-      "Projects, labels and sections can use any custom color, except on Todoist.",
-      "Deadlines on CalDAV and Nextcloud tasks now sync with the server.",
-      "Tasks added or edited with planify-cli are sent to the server and show up in the open window right away.",
-      "Quick Add removes a detected date from the task title, so \"Buy milk tomorrow\" becomes \"Buy milk\", and now recognizes weekdays such as \"next monday at 3pm\".",
-      "New \"Remove Unused Labels\" action in the Labels view.",
-      "Clicking a reminder notification opens its task."
+    "summary": [
+      "Planify 4.22.0 lets you open views in their own windows, adds many keyboard shortcuts, redesigns the sidebar filters, the preferences and the change history, and syncs deadlines with CalDAV and Nextcloud.",
+      "Merry Christmas and happy holidays to everyone who uses and supports Planify! 🎄"
+    ],
+    "sections": [
+      {
+        "title": "New Features",
+        "items": [
+          "Today, Scheduled, filters, labels and projects can be opened in their own window. Ctrl+W closes them.",
+          "New keyboard shortcuts: Ctrl+A selects all tasks in a project, Shift+click selects a range, Ctrl+Z undoes deleting a task, Alt+Up and Alt+Down move the focused task, and the arrow keys move between tasks.",
+          "Moving a task lets you pick a section of the destination project, also with several tasks selected.",
+          "Projects, labels and sections can use any custom color, except on Todoist.",
+          "Deadlines on CalDAV and Nextcloud tasks now sync with the server.",
+          "Tasks added or edited with planify-cli are sent to the server and show up in the open window right away.",
+          "Quick Add removes a detected date from the task title, so \"Buy milk tomorrow\" becomes \"Buy milk\", and now recognizes weekdays such as \"next monday at 3pm\".",
+          "New \"Remove Unused Labels\" action in the Labels view.",
+          "Clicking a reminder notification opens its task."
+        ]
+      },
+      {
+        "title": "Improvements",
+        "items": [
+          "Redesigned sidebar filters. Overdue tasks are shown apart from Today's count.",
+          "Redesigned change history, shown as a timeline with filters and the words that changed in titles and descriptions.",
+          "Redesigned Appearance page, with style and colors as separate choices.",
+          "General and Task Settings are merged into one General page.",
+          "Simpler Labels view, with the menu on right-click.",
+          "Task rows show as many labels as fit, and label text is easier to read in both light and dark mode.",
+          "The Move dialog shows task counts, indents subprojects and marks where the task is now.",
+          "Quick Add gives a short bounce when a task is added and it stays open.",
+          "Better layout in narrow windows.",
+          "Faster loading and less memory use with many tasks."
+        ]
+      },
+      {
+        "title": "Fixes",
+        "items": [
+          "Fixed notes on local projects not being saved after restarting Planify.",
+          "Fixed a crash when a task was updated while its description was closing.",
+          "Fixed nesting a project as a subproject on Todoist.",
+          "Fixed menus growing faster than the rest of the window with a custom font size.",
+          "Fixed label capitalization changes made in another CalDAV client being ignored.",
+          "Fixed selected subtasks being detached from their parent when moved together.",
+          "Fixed the selection circle on board cards not toggling in multi-select.",
+          "Fixed completing a task not being recorded in its change history.",
+          "Fixed an automatic backup being listed twice.",
+          "Several CalDAV sync fixes for subtasks, reminders and conflicting tasks.",
+          "Updated translations."
+        ]
+      }
     ]
   },
   {
     "version": "4.21.3",
     "date": "2026-12-08",
-    "items": [
-      "Labels can now be excluded in Filter by Labels: right-click a label to hide the tasks that have it.",
-      "Duplicated tasks are placed according to the \"New task position\" setting and briefly highlighted.",
-      "Planify restarts by itself after deleting all data.",
-      "Detected dates and priorities in the new task dialog now land on their button, and the date button reacts when a date arrives."
+    "summary": [
+      "Planify 4.21.3 fixes data loss when restoring a backup, a crash after deleting all data, and reminders that didn't show up after the computer woke up."
+    ],
+    "sections": [
+      {
+        "title": "New Features",
+        "items": [
+          "Labels can now be excluded in Filter by Labels: right-click a label to hide the tasks that have it.",
+          "Duplicated tasks are placed according to the \"New task position\" setting and briefly highlighted.",
+          "Planify restarts by itself after deleting all data.",
+          "Detected dates and priorities in the new task dialog now land on their button, and the date button reacts when a date arrives."
+        ]
+      },
+      {
+        "title": "Fixes",
+        "items": [
+          "Fixed restoring a backup mixing the restored data with the existing data, which could lose or duplicate projects and tasks.",
+          "Fixed a crash when deleting all data, especially with \"Run in background\" turned on, and the window sometimes staying hidden afterwards.",
+          "Fixed reminders that came due while the computer was asleep only appearing after opening Planify.",
+          "Fixed dates like 10/01 being read in the wrong order for the system language.",
+          "Fixed p1–p4, # and ! in the new task dialog removing the same characters from other words in the task name.",
+          "Fixed several texts, such as \"Delete Project %s?\", showing untranslated.",
+          "Heatmap weekday labels are now translated.",
+          "Notes for translators are now shown in Weblate."
+        ]
+      }
     ]
   },
   {
     "version": "4.21.2",
     "date": "2026-12-03",
-    "items": [
-      "Fixed reminders on Todoist tasks firing again after a sync, and \"Complete\" in a reminder notification skipping occurrences of a recurring task.",
-      "Fixed relative Todoist reminders (for example 30 minutes before) ignoring their offset.",
-      "\"Complete\" in a notification now also completes the task in Todoist or CalDAV.",
-      "Fixed creating a project on CalDAV servers whose address has no trailing slash, such as Vikunja. When the server doesn't allow creating projects, an error is shown and no tasks are lost.",
-      "Moving a task to another CalDAV list now shows a clear error when the server rejects it, instead of copying and deleting the task.",
-      "Fixed the loading animation getting stuck after some CalDAV syncs.",
-      "New Nextcloud logo in the account setup page."
+    "summary": [],
+    "sections": [
+      {
+        "title": "Planify 4.21.2 fixes reminders on recurring Todoist tasks and project creation on some CalDAV servers.",
+        "items": [
+          "Fixed reminders on Todoist tasks firing again after a sync, and \"Complete\" in a reminder notification skipping occurrences of a recurring task.",
+          "Fixed relative Todoist reminders (for example 30 minutes before) ignoring their offset.",
+          "\"Complete\" in a notification now also completes the task in Todoist or CalDAV.",
+          "Fixed creating a project on CalDAV servers whose address has no trailing slash, such as Vikunja. When the server doesn't allow creating projects, an error is shown and no tasks are lost.",
+          "Moving a task to another CalDAV list now shows a clear error when the server rejects it, instead of copying and deleting the task.",
+          "Fixed the loading animation getting stuck after some CalDAV syncs.",
+          "New Nextcloud logo in the account setup page."
+        ]
+      }
     ]
   },
   {
     "version": "4.21.1",
     "date": "2026-11-30",
-    "items": [
-      "Fixed a crash when closing the new task dialog, after saving or cancelling a task or subtask, in accounts that have labels (for example Nextcloud).",
-      "Fixed a similar problem after deleting a reminder in the new task dialog.",
-      "Removed a warning shown at startup for the local account."
+    "summary": [],
+    "sections": [
+      {
+        "title": "Planify 4.21.1 fixes a crash when closing the new task dialog.",
+        "items": [
+          "Fixed a crash when closing the new task dialog, after saving or cancelling a task or subtask, in accounts that have labels (for example Nextcloud).",
+          "Fixed a similar problem after deleting a reminder in the new task dialog.",
+          "Removed a warning shown at startup for the local account."
+        ]
+      }
     ]
   },
   {
     "version": "4.21.0",
     "date": "2026-11-24",
-    "items": [
-      "Added offline support for CalDAV and Nextcloud: tasks, sections and calendars can be created, edited, completed, moved and deleted without a connection, and are sent on the next sync.",
-      "Added offline support for Nextcloud Deck: cards, stacks and boards work without a connection, including moving cards between boards.",
-      "Added client certificate (mTLS) authentication for CalDAV and Nextcloud, with .pem and .p12/.pfx files.",
-      "Attachments are now copied into Planify's data folder, so they keep opening after the original file is moved or deleted. Files can also be attached while creating a task.",
-      "Added dragging tasks in All Tasks onto sidebar lists and onto other tasks to make them subtasks.",
-      "Added sort and filter options to the Label view.",
-      "Added sorting by deadline in projects, Today, Scheduled, filters and labels.",
-      "Added setting a deadline on multiple selected tasks.",
-      "Recurring tasks now move their deadline to the next occurrence, keeping the same distance from the date.",
-      "Tasks with only a deadline now appear on their deadline day in Scheduled.",
-      "Added an option to delete all completed tasks in a project.",
-      "Added an optional \"Use Adwaita Colors\" switch in Appearance.",
-      "Added choosing the color when creating a label from the label picker.",
-      "New projects remember whether the last one used an emoji or the progress icon.",
-      "Quick Find shows completed tasks separately, after the other results.",
-      "Backups now include preferences, and Today and Scheduled sort by due date by default.",
-      "Reminders on recurring tasks are kept after they fire, so the next occurrences notify too."
+    "summary": [
+      "Planify 4.21.0 brings offline support for CalDAV, Nextcloud and Nextcloud Deck, a more reliable Todoist sync, client certificates (mTLS), attachments that keep working after the original file moves, and many fixes and memory improvements."
+    ],
+    "sections": [
+      {
+        "title": "New Features",
+        "items": [
+          "Added offline support for CalDAV and Nextcloud: tasks, sections and calendars can be created, edited, completed, moved and deleted without a connection, and are sent on the next sync.",
+          "Added offline support for Nextcloud Deck: cards, stacks and boards work without a connection, including moving cards between boards.",
+          "Added client certificate (mTLS) authentication for CalDAV and Nextcloud, with .pem and .p12/.pfx files.",
+          "Attachments are now copied into Planify's data folder, so they keep opening after the original file is moved or deleted. Files can also be attached while creating a task.",
+          "Added dragging tasks in All Tasks onto sidebar lists and onto other tasks to make them subtasks.",
+          "Added sort and filter options to the Label view.",
+          "Added sorting by deadline in projects, Today, Scheduled, filters and labels.",
+          "Added setting a deadline on multiple selected tasks.",
+          "Recurring tasks now move their deadline to the next occurrence, keeping the same distance from the date.",
+          "Tasks with only a deadline now appear on their deadline day in Scheduled.",
+          "Added an option to delete all completed tasks in a project.",
+          "Added an optional \"Use Adwaita Colors\" switch in Appearance.",
+          "Added choosing the color when creating a label from the label picker.",
+          "New projects remember whether the last one used an emoji or the progress icon.",
+          "Quick Find shows completed tasks separately, after the other results.",
+          "Backups now include preferences, and Today and Scheduled sort by due date by default.",
+          "Reminders on recurring tasks are kept after they fire, so the next occurrences notify too."
+        ]
+      },
+      {
+        "title": "Sync",
+        "items": [
+          "Todoist: Planify now backs off when Todoist rate-limits it (HTTP 429), and shows when syncing will resume.",
+          "Todoist: fixed changes made on the web being skipped after creating or editing a task in Planify.",
+          "Todoist: tasks, projects and labels deleted on the web are now removed after a full sync.",
+          "Todoist: offline changes are no longer lost when a request fails, are sent in order, and are sent in batches of 100.",
+          "Todoist: fixed invalid sync tokens being sent or stored, and project descriptions now sync both ways.",
+          "CalDAV: fixed moving a task to another list or section deleting the wrong copy on servers without MOVE support.",
+          "CalDAV: fixed moving a task to a section of the same project, and tasks losing their section when the server lists them first.",
+          "CalDAV: relative reminders and due date timezones from apps like Tasks.org are now kept when editing a task.",
+          "CalDAV: fixed labels being dropped when another account had a label with the same name.",
+          "CalDAV: fixed project names and colors from servers that use CDATA (e.g. Fastmail), and completing tasks on servers that answer 200 OK.",
+          "Syncs no longer run on every network change or pile up periodic timers, and a sync no longer starts while another one is running.",
+          "Network requests now time out after 30 seconds instead of hanging."
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed a crash when moving a single task from the multi-select toolbar.",
+          "Fixed reminders set in Quick Add being lost on save.",
+          "Fixed automatic reminders firing after turning reminders off.",
+          "Fixed completing Nextcloud Deck cards, which were archived instead of marked as done.",
+          "Fixed the \"Add tasks\" button missing from Deck stacks in list view.",
+          "Fixed subtasks missing from views until a restart, and subtasks shown twice in All Tasks.",
+          "Fixed moved tasks staying greyed out.",
+          "Fixed Quick Add breaking the title when picking a label after non-ASCII text.",
+          "Fixed backup file names that cloud storage rejects, and the backup list reloading entirely.",
+          "Fixed the sidebar order in Preferences resetting, and the wrong style being selected in Appearance.",
+          "Fixed the reminder popover closing when adding a reminder, and truncated snooze buttons in notifications.",
+          "Fixed calendar events staying after a task was completed.",
+          "Fixed a project's sync spinner staying on after a failed sync, and new sections missing from Manage Sections.",
+          "Fixed the Today view not moving to the new day after a missed day change.",
+          "Fixed the date and reminder buttons after completing a recurring task.",
+          "The client certificate setting now takes less space, and account messages are shown in the preferences window."
+        ]
+      },
+      {
+        "title": "Performance",
+        "items": [
+          "Reduced memory usage: views, calendar months, menus and widgets are released when no longer needed, task details load on demand, and backups are written without loading every task into memory."
+        ]
+      }
     ]
   },
   {
     "version": "4.20.0",
     "date": "2026-09-10",
-    "items": [
-      "Added Nextcloud Deck integration — boards, stacks and cards sync two-way as projects, sections and tasks, with labels, archive, drag and drop between stacks and boards, and order preservation.",
-      "Added a productivity goals system — daily and weekly targets (fixed or dynamic), a mini progress widget in the app menu, and an 8-week activity heatmap in the productivity report.",
-      "Added \"Repeat from completion date\" — recurring tasks can repeat from the day they are completed instead of their due date, per task, matching how apps like Tasks.org behave (local and Todoist).",
-      "Added detection and import of CalDAV accounts from GNOME Online Accounts — a subtle link under the account list imports Nextcloud/ownCloud (via Login Flow v2) or generic CalDAV accounts with the server URL prefilled.",
-      "Added a completed tasks section to the Today view, toggleable from the view settings.",
-      "Added a project filter to the Completed view and sort/filter controls to the All Tasks view, matching the project views.",
-      "Added All Tasks and Labels as Home View options in Preferences.",
-      "Added a calendar sources preferences page to choose which calendars are shown.",
-      "Added quick date shortcuts to the Deadline picker (Tomorrow, In 3 days, Next week, In 2 weeks, In a month), matching the Date picker.",
-      "Added keyboard shortcuts to jump to projects (Ctrl+1–Ctrl+9) and cycle through them (Ctrl+Page Down / Ctrl+Page Up).",
-      "Improved the date picker with natural-language search (via Chrono), suggestion chips, and pre-selection of the item's existing due date.",
-      "Improved QuickFind — searches task descriptions, shows the parent project name for sections, adds a result count footer, and highlights a snippet when the match is in the description.",
-      "Improved the PDF export — long titles wrap (with character breaking for URLs), task descriptions and colored labels are included, and text renders via Pango so emoji show in color. The export toast gains an \"Open\" button.",
-      "Added drag-and-drop and context-menu task creation on Scheduled section headers, pre-filling the date in Quick Add."
+    "summary": [
+      "Planify 4.20.0 is a big release with Nextcloud Deck integration, CalDAV reminder sync, productivity goals, GNOME Online Accounts detection, and many features, fixes and performance improvements. Update now and enjoy a smoother experience."
+    ],
+    "sections": [
+      {
+        "title": "New Features",
+        "items": [
+          "Added Nextcloud Deck integration — boards, stacks and cards sync two-way as projects, sections and tasks, with labels, archive, drag and drop between stacks and boards, and order preservation.",
+          "Added a productivity goals system — daily and weekly targets (fixed or dynamic), a mini progress widget in the app menu, and an 8-week activity heatmap in the productivity report.",
+          "Added \"Repeat from completion date\" — recurring tasks can repeat from the day they are completed instead of their due date, per task, matching how apps like Tasks.org behave (local and Todoist).",
+          "Added detection and import of CalDAV accounts from GNOME Online Accounts — a subtle link under the account list imports Nextcloud/ownCloud (via Login Flow v2) or generic CalDAV accounts with the server URL prefilled.",
+          "Added a completed tasks section to the Today view, toggleable from the view settings.",
+          "Added a project filter to the Completed view and sort/filter controls to the All Tasks view, matching the project views.",
+          "Added All Tasks and Labels as Home View options in Preferences.",
+          "Added a calendar sources preferences page to choose which calendars are shown.",
+          "Added quick date shortcuts to the Deadline picker (Tomorrow, In 3 days, Next week, In 2 weeks, In a month), matching the Date picker.",
+          "Added keyboard shortcuts to jump to projects (Ctrl+1–Ctrl+9) and cycle through them (Ctrl+Page Down / Ctrl+Page Up).",
+          "Improved the date picker with natural-language search (via Chrono), suggestion chips, and pre-selection of the item's existing due date.",
+          "Improved QuickFind — searches task descriptions, shows the parent project name for sections, adds a result count footer, and highlights a snippet when the match is in the description.",
+          "Improved the PDF export — long titles wrap (with character breaking for URLs), task descriptions and colored labels are included, and text renders via Pango so emoji show in color. The export toast gains an \"Open\" button.",
+          "Added drag-and-drop and context-menu task creation on Scheduled section headers, pre-filling the date in Quick Add."
+        ]
+      },
+      {
+        "title": "CalDAV & Sync",
+        "items": [
+          "Added bidirectional reminder sync with CalDAV servers (Nextcloud, Radicale) and compatible apps (Tasks.org, Thunderbird) via VALARM.",
+          "Added the CREATED property to VTODO output, fixing a NOT NULL constraint error when syncing with DAVx5/jtx via Nextcloud."
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed a crash on startup caused by CalDAV tasks with invalid dates (e.g. year 1).",
+          "Fixed tasks reappearing after closing the app soon after deleting them — pending deletes now persist across restarts.",
+          "Fixed the --background flag exiting immediately instead of keeping the app running.",
+          "Fixed date order to follow the system locale (LC_TIME) — day-month vs month-day now matches your region across tasks, deadlines, events and the heatmap.",
+          "Allowed editing the description of completed tasks.",
+          "Fixed fenced code blocks losing their backticks in the markdown editor.",
+          "Fixed low contrast of links and code in the markdown editor on dark themes.",
+          "Fixed the (No Section) column in Board view not hiding when empty.",
+          "Fixed the Label view not updating items in real time.",
+          "Fixed CLI due-time being truncated/ignored and exposed the due date in JSON output.",
+          "Added automatic backup retention — a \"Backups to Keep\" setting prunes old backups (default 30, zero keeps all), the backup list is now paginated, and the backup location is shown as a row with an Open button.",
+          "Fixed recurrence being lost when rescheduling an overdue task, and the missing \"No Date\" button on scheduled items.",
+          "Changed the Unpin button to use the pin icon and show only on hover, reducing confusion and visual noise.",
+          "Added placeholder states for Board and List views and improved section-order management UX."
+        ]
+      },
+      {
+        "title": "Performance",
+        "items": [
+          "Reduced memory usage and allocation pressure — a hard cap on cached project views with shorter timeouts, cached item getters, pre-sized section maps, and a cap on future calendar months."
+        ]
+      }
     ]
   },
   {
     "version": "4.19.5",
     "date": "2026-06-05",
-    "items": [
-      "Fixed missed automatic backup on startup — if Planify was closed at midnight, the scheduled backup was silently skipped. Now, if automatic backup is enabled and no backup has run today, one is triggered immediately on startup.",
-      "Fixed completing a recurring task from a notification — it was marking the task as fully completed instead of advancing to the next occurrence. Now correctly calls update_next_recurrency() as the UI does.",
-      "Fixed keyboard navigation UX — Tab in EditableTextView now moves focus to the next widget instead of inserting spaces, and pressing Enter on a focused checkbox now completes the task.",
-      "Fixed attachment file_size integer overflow — file_size is now treated as a string throughout, preventing unhandled overflow errors for values ≥ 2^63.",
-      "Fixed drag and drop reliability and visual feedback in ReorderChild — softer background, subtle border, and rounder corners using the accent color.",
-      "Fixed CalDAV related-to parsing — uses the already known related-id from libical and checks the reltype param to determine if a task is a parent.",
-      "Fixed reading X-PINNED and X-APPLE-SORT-ORDER from CalDAV — replaced ICal.PropertyKind.from_string() with iteration over X_PROPERTY kind and matching by get_x_name(), fixing pin status and sort order persistence with Radicale and other servers."
+    "summary": [
+      "Planify 4.19.5 is a maintenance release focused on bug fixes, reliability improvements, and new features."
+    ],
+    "sections": [
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed missed automatic backup on startup — if Planify was closed at midnight, the scheduled backup was silently skipped. Now, if automatic backup is enabled and no backup has run today, one is triggered immediately on startup.",
+          "Fixed completing a recurring task from a notification — it was marking the task as fully completed instead of advancing to the next occurrence. Now correctly calls update_next_recurrency() as the UI does.",
+          "Fixed keyboard navigation UX — Tab in EditableTextView now moves focus to the next widget instead of inserting spaces, and pressing Enter on a focused checkbox now completes the task.",
+          "Fixed attachment file_size integer overflow — file_size is now treated as a string throughout, preventing unhandled overflow errors for values ≥ 2^63.",
+          "Fixed drag and drop reliability and visual feedback in ReorderChild — softer background, subtle border, and rounder corners using the accent color.",
+          "Fixed CalDAV related-to parsing — uses the already known related-id from libical and checks the reltype param to determine if a task is a parent.",
+          "Fixed reading X-PINNED and X-APPLE-SORT-ORDER from CalDAV — replaced ICal.PropertyKind.from_string() with iteration over X_PROPERTY kind and matching by get_x_name(), fixing pin status and sort order persistence with Radicale and other servers."
+        ]
+      },
+      {
+        "title": "New Features",
+        "items": [
+          "Added \"Date Modified\" sort option — available in Project, Today, and Scheduled views. Falls back to added_datetime for items that have never been edited.",
+          "Added subtitle support for context menu items — displays text below the primary label with caption and dimmed styling. The \"Change History\" item now shows \"Updated: <relative date>\" or \"Created: <relative date>\" as subtitle.",
+          "Added toast notification when automatic backup fails — notifies on backup creation failure or copy-to-extra-folder failure. Successful backups remain silent.",
+          "Added last day of month recurrency support — new checkbox in the repeat config for monthly tasks, correctly handles Feb 28/29 on leap years.",
+          "Improved Todoist recurring tasks integration — generates NL string in English for recurring task creation and update, uses item_close as Todoist recommends, and now parses recurrence strings from Todoist using chrono to generate equivalent recurring tasks in Planify.",
+          "Fixed zombie tasks with reminders created while offline — added ON DELETE CASCADE to tables and improved queue logic to retry on temp_id failures."
+        ]
+      }
     ]
   },
   {
     "version": "4.19.4",
     "date": "2026-05-20",
-    "items": [
-      "Fixed a crash when updating a task with no priority set on Mailbox.org and Open-Xchange servers.",
-      "Fixed completed tasks generating an ambiguous local timestamp in the VTODO — now uses UTC with the Z suffix, fixing sync errors with DAVx5 on Android.",
-      "Fixed inconsistent accent colors across the app — accent color logic is now centralized and correctly follows the system accent color setting."
+    "summary": [
+      "Planify 4.19.4 is a maintenance release focused on bug fixes."
+    ],
+    "sections": [
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed a crash when updating a task with no priority set on Mailbox.org and Open-Xchange servers.",
+          "Fixed completed tasks generating an ambiguous local timestamp in the VTODO — now uses UTC with the Z suffix, fixing sync errors with DAVx5 on Android.",
+          "Fixed inconsistent accent colors across the app — accent color logic is now centralized and correctly follows the system accent color setting."
+        ]
+      }
     ]
   },
   {
     "version": "4.19.3",
     "date": "2026-05-15",
-    "items": [
-      "Fixed CalDAV sync with Mailbox (Open-Xchange) — calendar data wrapped in CDATA is now parsed correctly, and tasks are no longer skipped when the content-type lacks the component parameter.",
-      "Fixed cursor jumping to the end of the text when editing task titles or descriptions in Today and Scheduled views.",
-      "Fixed long text expanding the sidebar beyond its intended width in HeaderItem."
+    "summary": [
+      "Planify 4.19.3 is a maintenance release focused on bug fixes."
+    ],
+    "sections": [
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed CalDAV sync with Mailbox (Open-Xchange) — calendar data wrapped in CDATA is now parsed correctly, and tasks are no longer skipped when the content-type lacks the component parameter.",
+          "Fixed cursor jumping to the end of the text when editing task titles or descriptions in Today and Scheduled views.",
+          "Fixed long text expanding the sidebar beyond its intended width in HeaderItem."
+        ]
+      }
     ]
   },
   {
     "version": "4.19.2",
     "date": "2026-05-14",
-    "items": [
-      "Added automatic daily backup with support for extra backup folder locations.",
-      "Added support for system accent color — Planify now follows your GNOME accent color setting.",
-      "Added CalDAV section support via VTODO List prefix — create, rename and delete sections that sync bidirectionally with other CalDAV clients.",
-      "Added past date selection in the date picker — past days are shown dimmed with a Today button to return to the current month.",
-      "Added Export as .ics option in the context menu for CalDAV tasks.",
-      "Improved change history — added DEADLINE and PARENT tracking, infinite scroll, and expandable/chip display patterns."
+    "summary": [
+      "Planify 4.19.2 brings new features, CalDAV improvements, and several bug fixes."
+    ],
+    "sections": [
+      {
+        "title": "New Features",
+        "items": [
+          "Added automatic daily backup with support for extra backup folder locations.",
+          "Added support for system accent color — Planify now follows your GNOME accent color setting.",
+          "Added CalDAV section support via VTODO List prefix — create, rename and delete sections that sync bidirectionally with other CalDAV clients.",
+          "Added past date selection in the date picker — past days are shown dimmed with a Today button to return to the current month.",
+          "Added Export as .ics option in the context menu for CalDAV tasks.",
+          "Improved change history — added DEADLINE and PARENT tracking, infinite scroll, and expandable/chip display patterns."
+        ]
+      },
+      {
+        "title": "CalDAV Improvements",
+        "items": [
+          "Fixed HTTP 200 being treated as an error on Horde and similar servers when creating or updating tasks.",
+          "Fixed subtasks appearing as main tasks when Horde sends multiple VTODOs in a single .ics file."
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed calendar events not updating when Planify is kept open past midnight.",
+          "Fixed labels not being removed when deselected in the multi-select toolbar.",
+          "Fixed label picker incorrectly assigning labels from one task to others when closing without changes in multi-select mode.",
+          "Fixed inaccurate section task counts in Board view after drag and drop.",
+          "Fixed inbox section visibility and UX in Board view — now auto-hides when empty.",
+          "Fixed moving tasks between different sources (e.g. CalDAV → Local).",
+          "Fixed double sync triggered when adding a new source."
+        ]
+      }
     ]
   },
   {
     "version": "4.19.1",
     "date": "2026-04-24",
-    "items": [
-      "Fixed task completion failing with 412 when modified on another device — now automatically re-fetches the fresh ETag and retries transparently.",
-      "Fixed sync for servers that don't support sync-token (Posteo and others) — now uses ETag-based sync to detect changes, deletions and completions.",
-      "Fixed creating and deleting projects on servers that don't allow it via CalDAV (Posteo) — now shows a friendly message instead of a raw error.",
-      "Fixed Deck task lists not disappearing after disabling them in Nextcloud.",
-      "Fixed subtasks not being reset when a recurring task advances to its next occurrence."
+    "summary": [
+      "Planify 4.19.1 is a maintenance release focused on bug fixes and improvements."
+    ],
+    "sections": [
+      {
+        "title": "CalDAV Improvements",
+        "items": [
+          "Fixed task completion failing with 412 when modified on another device — now automatically re-fetches the fresh ETag and retries transparently.",
+          "Fixed sync for servers that don't support sync-token (Posteo and others) — now uses ETag-based sync to detect changes, deletions and completions.",
+          "Fixed creating and deleting projects on servers that don't allow it via CalDAV (Posteo) — now shows a friendly message instead of a raw error.",
+          "Fixed Deck task lists not disappearing after disabling them in Nextcloud.",
+          "Fixed subtasks not being reset when a recurring task advances to its next occurrence."
+        ]
+      },
+      {
+        "title": "New Features",
+        "items": [
+          "Added expand button in task sidebar to open description in a full-size dialog.",
+          "Added backup export command to CLI — export all tasks and projects as JSON from the terminal."
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed task completion sound not playing.",
+          "Fixed update button failing on desktops without GNOME Software (Cinnamon, XFCE, KDE) — now falls back to opening Flathub in the browser.",
+          "Fixed blue placeholder not disappearing when discarding a new task position on X11.",
+          "Fixed board view not removing strikethrough and dimmed styles after a recurring task resets."
+        ]
+      }
     ]
   },
   {
     "version": "4.19.0",
     "date": "2026-04-20",
-    "items": [
-      "Added Summary & Productivity dialog with task stats, progress bars, and configurable daily/weekly goals.",
-      "Added PDF export for projects including tasks, sections, subtasks, priorities, and deadlines.",
-      "Added GNOME Shell search provider — search tasks and projects directly from the Super key.",
-      "Added per-project markdown rendering setting (Global Default / Enabled / Disabled).",
-      "Added \"Copy to Clipboard\" in multi-select toolbar with full task details.",
-      "Support asterisk prefix (`* `) for incompletable tasks (notes), compatible with Todoist."
+    "summary": [
+      "Planify 4.19.0 is here! This release brings major CalDAV improvements, new productivity features, GNOME Shell search integration, and many bug fixes. Update now and enjoy a smoother experience."
+    ],
+    "sections": [
+      {
+        "title": "New Features",
+        "items": [
+          "Added Summary & Productivity dialog with task stats, progress bars, and configurable daily/weekly goals.",
+          "Added PDF export for projects including tasks, sections, subtasks, priorities, and deadlines.",
+          "Added GNOME Shell search provider — search tasks and projects directly from the Super key.",
+          "Added per-project markdown rendering setting (Global Default / Enabled / Disabled).",
+          "Added \"Copy to Clipboard\" in multi-select toolbar with full task details.",
+          "Support asterisk prefix (`* `) for incompletable tasks (notes), compatible with Todoist."
+        ]
+      },
+      {
+        "title": "CalDAV Improvements",
+        "items": [
+          "Added ETag and If-Match support to prevent silent data loss when multiple clients edit the same task.",
+          "Added fallback to full fetch when sync-collection REPORT is not supported (Posteo, Mailbox.org, Horde, KolabNow, Vikunja).",
+          "Fixed due date not clearing when removed from an external CalDAV client.",
+          "Fixed completed subtasks showing as incomplete when synced from external clients.",
+          "Fixed duplicate projects when re-adding a CalDAV account.",
+          "Fixed automatic sync not starting after adding a new CalDAV/Nextcloud account.",
+          "Fixed disabled accounts still being contacted during sync.",
+          "Fixed project creation failing on Vikunja (HTTP 200 instead of 201).",
+          "Added PUT+DELETE fallback when MOVE is not supported (Radicale with reverse proxy).",
+          "Skipped archived projects during sync for better performance.",
+          "Added typed sync error messages for HTTP 401 (auth expired) and HTTP 429 (rate limiting)."
+        ]
+      },
+      {
+        "title": "Bug Fixes",
+        "items": [
+          "Fixed date picker not visible on small screens (1366x768).",
+          "Fixed day change not detected after system suspend/resume.",
+          "Fixed date reset when using Keep Adding from Today View.",
+          "Fixed invalid Todoist API token being silently accepted.",
+          "Fixed calendar day alignment and improved CalendarMonth to show 3 weeks ahead.",
+          "Fixed inbox project radio button allowing deselection."
+        ]
+      },
+      {
+        "title": "UI Improvements",
+        "items": [
+          "Redesigned CalDAV, Nextcloud, and Todoist token setup pages with consistent layout.",
+          "Replaced WebKitGTK with external browser for Todoist OAuth — removes WebKitGTK dependency.",
+          "Clarified Due Date vs Deadline labels with improved tooltips.",
+          "Filtered labels from archived projects in Labels view and Label Picker."
+        ]
+      }
     ]
   },
   {
     "version": "4.18.3",
     "date": "2026-03-18",
-    "items": [
-      "Added initial CLI interface with support for add, list, list-projects, and update commands.",
-      "Complete redesign of the date/time picker with improved usability and instant updates.",
-      "Added preference to preserve task properties in \"Keep Adding\" mode.",
-      "Improved multi-day calendar event display in Scheduled view.",
-      "Fixed events not loading correctly in month view.",
-      "Fixed incorrect event overlap detection in date ranges.",
-      "Fixed crash when deleting multiple tasks using multiselect.",
-      "Fixed duplicate task submissions during async operations.",
-      "Restored keyboard shortcuts on startup.",
-      "Fixed project cache not updating when adding tasks via Quick Add."
+    "summary": [],
+    "sections": [
+      {
+        "title": "🚀 Planify 4.18.3 introduces a new CLI interface, a redesigned date/time picker, calendar fixes, and multiple stability improvements.",
+        "items": [
+          "Added initial CLI interface with support for add, list, list-projects, and update commands.",
+          "Complete redesign of the date/time picker with improved usability and instant updates.",
+          "Added preference to preserve task properties in \"Keep Adding\" mode.",
+          "Improved multi-day calendar event display in Scheduled view.",
+          "Fixed events not loading correctly in month view.",
+          "Fixed incorrect event overlap detection in date ranges.",
+          "Fixed crash when deleting multiple tasks using multiselect.",
+          "Fixed duplicate task submissions during async operations.",
+          "Restored keyboard shortcuts on startup.",
+          "Fixed project cache not updating when adding tasks via Quick Add."
+        ]
+      }
     ]
   },
   {
     "version": "4.18.0",
     "date": "2026-02-08",
-    "items": [
-      "Refactored Quick Find to use ListView, significantly improving search performance with large result sets, thanks to @byquanton.",
-      "Improved task rendering performance by lazily loading task details and batching ItemRow creation,reducing UI overhead and improving responsiveness, thanks to @byquanton.",
-      "Fixed a crash when typing dates with years below 1000 in the due date picker, thanks to @pgrit.",
-      "Optimized database operations by batching inserts when importing projects and batching deletes when removing them, improving overall performance, thanks to @byquanton.",
-      "Fixed Quick Find getting stuck in multi-select mode by improving Ctrl key detection during mouse events, thanks to @pgrit.",
-      "Added support for Todoist assignment filtering in the Today view, allowing filtering by assigned and unassigned tasks, thanks to @alyraffauf.",
-      "Added a mandatory Todoist API migration flow with a warning and re-login option to ensure continued sync support, thanks to @alainm23.",
-      "Improved Radicale CalDAV compatibility by accepting HTTP 201 responses for PUT requests, fixing sync issues when updating tasks, thanks to @mntmn.",
-      "Fixed filtering by labels in Today and other non-project views, thanks to @byquanton.",
-      "Fixed manual task ordering synchronization with CalDAV and Nextcloud, ensuring consistent ordering after drag and drop actions, thanks to @pgrit.",
-      "Fixed drag and drop not working correctly after using multi-selection, thanks to @pgrit."
+    "summary": [],
+    "sections": [
+      {
+        "title": "This release focuses on performance improvements, stability, and bug fixes across the app. While there are no major visual changes, Planify should feel noticeably faster and more reliable, especially when working with large task lists and synced accounts.",
+        "items": [
+          "Refactored Quick Find to use ListView, significantly improving search performance with large result sets, thanks to @byquanton.",
+          "Improved task rendering performance by lazily loading task details and batching ItemRow creation,reducing UI overhead and improving responsiveness, thanks to @byquanton.",
+          "Fixed a crash when typing dates with years below 1000 in the due date picker, thanks to @pgrit.",
+          "Optimized database operations by batching inserts when importing projects and batching deletes when removing them, improving overall performance, thanks to @byquanton.",
+          "Fixed Quick Find getting stuck in multi-select mode by improving Ctrl key detection during mouse events, thanks to @pgrit.",
+          "Added support for Todoist assignment filtering in the Today view, allowing filtering by assigned and unassigned tasks, thanks to @alyraffauf.",
+          "Added a mandatory Todoist API migration flow with a warning and re-login option to ensure continued sync support, thanks to @alainm23.",
+          "Improved Radicale CalDAV compatibility by accepting HTTP 201 responses for PUT requests, fixing sync issues when updating tasks, thanks to @mntmn.",
+          "Fixed filtering by labels in Today and other non-project views, thanks to @byquanton.",
+          "Fixed manual task ordering synchronization with CalDAV and Nextcloud, ensuring consistent ordering after drag and drop actions, thanks to @pgrit.",
+          "Fixed drag and drop not working correctly after using multi-selection, thanks to @pgrit."
+        ]
+      }
     ]
   },
   {
     "version": "4.17.0",
     "date": "2025-12-26",
-    "items": [
-      "Added deadline support, separate from due dates, with visual indicators for overdue tasks.",
-      "Overdue tasks are now shown in the Scheduled view with quick reschedule actions.",
-      "Added multi-select support to move multiple tasks between projects.",
-      "Introduced calendar sync and event creation via Evolution Data Server (EDS).",
-      "Improved calendar range views and event date display.",
-      "Fixed task editing issues in Overdue view and projects without tasks.",
-      "Added support for custom URI schemes in the Markdown editor."
+    "summary": [],
+    "sections": [
+      {
+        "title": "🚀 Planify 4.17.0 introduces deadlines, better scheduling, and calendar integration, along with multiple bug fixes and UX improvements.",
+        "items": [
+          "Added deadline support, separate from due dates, with visual indicators for overdue tasks.",
+          "Overdue tasks are now shown in the Scheduled view with quick reschedule actions.",
+          "Added multi-select support to move multiple tasks between projects.",
+          "Introduced calendar sync and event creation via Evolution Data Server (EDS).",
+          "Improved calendar range views and event date display.",
+          "Fixed task editing issues in Overdue view and projects without tasks.",
+          "Added support for custom URI schemes in the Markdown editor."
+        ]
+      }
     ]
   },
   {
     "version": "4.16.1",
     "date": "2025-11-27",
-    "items": [
-      "Fixed an issue where opening the Quick Add dialog while the window was maximized caused the main window to resize.",
-      "Resolved a UX problem where selecting the Inbox project by clicking directly on the radio button did not trigger the project change.",
-      "Updated the design of the Donate page for improved readability and visual consistency.",
-      "Added Shift+Enter as a temporary \"keep adding\" shortcut. This restores the previous behavior where pressing Shift+Enter adds the task and keeps the dialog open, regardless of the state of the 'Keep adding' toggle. Fixes: #2077",
-      "Added support for Zoom meeting links in the calendar event details view."
+    "summary": [],
+    "sections": [
+      {
+        "title": "✨ Planify 4.16.1 is a maintenance release focused on fixing reported bugs and polishing the overall user experience.",
+        "items": [
+          "Fixed an issue where opening the Quick Add dialog while the window was maximized caused the main window to resize.",
+          "Resolved a UX problem where selecting the Inbox project by clicking directly on the radio button did not trigger the project change.",
+          "Updated the design of the Donate page for improved readability and visual consistency.",
+          "Added Shift+Enter as a temporary \"keep adding\" shortcut. This restores the previous behavior where pressing Shift+Enter adds the task and keeps the dialog open, regardless of the state of the 'Keep adding' toggle. Fixes: #2077",
+          "Added support for Zoom meeting links in the calendar event details view."
+        ]
+      }
     ]
   },
   {
     "version": "4.16.0",
     "date": "2025-11-21",
-    "items": [
-      "Fixed tasks disappearing from the Today view when moving them to another project.",
-      "Resolved subtask duplication when moving tasks between different backends (e.g., LOCAL ↔ Todoist), ensuring subtasks are added only to their parent instead of both parent and project.",
-      "Reduced redundant toast notifications — now shows only one toast per move operation.",
-      "Fixed issue where Ctrl key events (Ctrl+C, Ctrl+V, Ctrl+A) unintentionally toggled the 'Keep adding' option.",
-      "Added new keyboard shortcut: 'Ctrl+K' to toggle the 'Keep adding' mode, and updated the keyboard shortcuts popover accordingly.",
-      "Added a new natural language date processor with support for ISO 8601 dates, slash/dot formats, time parsing, month names, and casual expressions like 'today', 'tomorrow', and 'now'.",
-      "Introduced full Spanish language support in the date parser, including expressions like 'hoy', 'mañana', 'próxima semana', 'mes pasado', and Spanish month names with or without accents.",
-      "Added 'Labels' item to the task’s context menu for quick label management.",
-      "Added event details popover with direct integration for Google Meet and Microsoft Teams meetings.",
-      "Fixed Quick Add window maximizing unintentionally on double-click, improving overall task creation UX.",
-      "General improvements to performance, design consistency, and overall stability."
+    "summary": [],
+    "sections": [
+      {
+        "title": "✨ Planify 4.16.0 introduces natural language date parsing, improved backend consistency, better keyboard control, and several quality-of-life UI fixes.",
+        "items": [
+          "Fixed tasks disappearing from the Today view when moving them to another project.",
+          "Resolved subtask duplication when moving tasks between different backends (e.g., LOCAL ↔ Todoist), ensuring subtasks are added only to their parent instead of both parent and project.",
+          "Reduced redundant toast notifications — now shows only one toast per move operation.",
+          "Fixed issue where Ctrl key events (Ctrl+C, Ctrl+V, Ctrl+A) unintentionally toggled the 'Keep adding' option.",
+          "Added new keyboard shortcut: 'Ctrl+K' to toggle the 'Keep adding' mode, and updated the keyboard shortcuts popover accordingly.",
+          "Added a new natural language date processor with support for ISO 8601 dates, slash/dot formats, time parsing, month names, and casual expressions like 'today', 'tomorrow', and 'now'.",
+          "Introduced full Spanish language support in the date parser, including expressions like 'hoy', 'mañana', 'próxima semana', 'mes pasado', and Spanish month names with or without accents.",
+          "Added 'Labels' item to the task’s context menu for quick label management.",
+          "Added event details popover with direct integration for Google Meet and Microsoft Teams meetings.",
+          "Fixed Quick Add window maximizing unintentionally on double-click, improving overall task creation UX.",
+          "General improvements to performance, design consistency, and overall stability."
+        ]
+      }
     ]
   },
   {
     "version": "4.15.2",
     "date": "2025-11-07",
-    "items": [
-      "Enhanced keyboard shortcut flow for project selection in both Quick Add and the Project Picker when moving tasks between projects.",
-      "Fixed project completion percentage for archived projects — now correctly includes all items instead of showing 0% when all tasks are archived.",
-      "Added spell-check support for task titles, improving writing accuracy and user experience.",
-      "Introduced new selection widgets for the Task Completion Mode and Automatic Reminders preferences, replacing the old Adw.ComboRow for better clarity and usability.",
-      "Improved backup handling — Planify now shows the location of your generated backup files and automatically restarts itself after a restore, eliminating the need for manual restarts.",
-      "Quick Add: Keeps task attributes (due date, pinned state, and labels) when using \"Keep adding\" mode, streamlining consecutive task creation.",
-      "Improved focus restoration — Planify now restores the focus to the previously active input (title or description) after closing popups or clicking buttons in Quick Add.",
-      "Added in-line label selection in Quick Add using the @ symbol.",
-      "Added optional spell-check setting for task descriptions and notes — now configurable in Preferences.",
-      "Fixed auto-scroll issue in Quick Add’s description field, ensuring the cursor remains visible when typing long text.",
-      "General design and usability improvements, plus several bug fixes reported by users."
+    "summary": [],
+    "sections": [
+      {
+        "title": "✨ Planify 4.15.2 brings improved keyboard flows, smarter Quick Add, spell-check options, and a smoother backup experience.",
+        "items": [
+          "Enhanced keyboard shortcut flow for project selection in both Quick Add and the Project Picker when moving tasks between projects.",
+          "Fixed project completion percentage for archived projects — now correctly includes all items instead of showing 0% when all tasks are archived.",
+          "Added spell-check support for task titles, improving writing accuracy and user experience.",
+          "Introduced new selection widgets for the Task Completion Mode and Automatic Reminders preferences, replacing the old Adw.ComboRow for better clarity and usability.",
+          "Improved backup handling — Planify now shows the location of your generated backup files and automatically restarts itself after a restore, eliminating the need for manual restarts.",
+          "Quick Add: Keeps task attributes (due date, pinned state, and labels) when using \"Keep adding\" mode, streamlining consecutive task creation.",
+          "Improved focus restoration — Planify now restores the focus to the previously active input (title or description) after closing popups or clicking buttons in Quick Add.",
+          "Added in-line label selection in Quick Add using the @ symbol.",
+          "Added optional spell-check setting for task descriptions and notes — now configurable in Preferences.",
+          "Fixed auto-scroll issue in Quick Add’s description field, ensuring the cursor remains visible when typing long text.",
+          "General design and usability improvements, plus several bug fixes reported by users."
+        ]
+      }
     ]
   },
   {
     "version": "4.15.1",
     "date": "2025-10-11",
-    "items": [
-      "Added a new lightweight Markdown editor, optimized for Planify. It features a cleaner design and a contextual popover for formatting when selecting text.",
-      "Added animations to circular progress bars for tasks and projects. Project completion now includes a smooth, satisfying animation.",
-      "Planify now uses Weblate to manage translations. You can help make Planify available in more languages by contributing directly through Weblate. A new translation progress bar and link were added in Preferences.",
-      "Introduced Focus Mode — simply click anywhere outside the focused task to close it. This long-requested feature improves the UX when working with focused tasks and is enabled by default for new installations.",
-      "Improved ESC key behavior. It now closes a focused task or exits multi-selection mode, making it more intuitive to navigate with the keyboard.",
-      "Improved keyboard navigation when selecting projects or labels in Quick Add, making the flow more intuitive and seamless.",
-      "Added multi-selection shortcut: hold Ctrl and click on tasks to perform batch operations such as completing, setting due dates, or priorities more easily.",
-      "Added new context menus in the sidebar and project views. You can now quickly create tasks, projects, or sections with a right-click.",
-      "Added the ability to select your default Inbox project — one of the most requested features. Planify now ensures that at least one source remains visible and prevents hiding the source linked to the default Inbox project.",
-      "Improved the behavior and validation of hidden sources across the app, ensuring consistency in Quick Add, Labels, and Project Picker views.",
-      "Enhanced smoothness and responsiveness when dragging tasks to the end of long project lists. The scroll speed now dynamically adjusts based on cursor position."
+    "summary": [],
+    "sections": [
+      {
+        "title": "✨ Planify 4.15.1 is here! Enjoy a new Markdown editor, smoother animations, Focus Mode, and smarter ways to organize your tasks.",
+        "items": [
+          "Added a new lightweight Markdown editor, optimized for Planify. It features a cleaner design and a contextual popover for formatting when selecting text.",
+          "Added animations to circular progress bars for tasks and projects. Project completion now includes a smooth, satisfying animation.",
+          "Planify now uses Weblate to manage translations. You can help make Planify available in more languages by contributing directly through Weblate. A new translation progress bar and link were added in Preferences.",
+          "Introduced Focus Mode — simply click anywhere outside the focused task to close it. This long-requested feature improves the UX when working with focused tasks and is enabled by default for new installations.",
+          "Improved ESC key behavior. It now closes a focused task or exits multi-selection mode, making it more intuitive to navigate with the keyboard.",
+          "Improved keyboard navigation when selecting projects or labels in Quick Add, making the flow more intuitive and seamless.",
+          "Added multi-selection shortcut: hold Ctrl and click on tasks to perform batch operations such as completing, setting due dates, or priorities more easily.",
+          "Added new context menus in the sidebar and project views. You can now quickly create tasks, projects, or sections with a right-click.",
+          "Added the ability to select your default Inbox project — one of the most requested features. Planify now ensures that at least one source remains visible and prevents hiding the source linked to the default Inbox project.",
+          "Improved the behavior and validation of hidden sources across the app, ensuring consistency in Quick Add, Labels, and Project Picker views.",
+          "Enhanced smoothness and responsiveness when dragging tasks to the end of long project lists. The scroll speed now dynamically adjusts based on cursor position."
+        ]
+      },
+      {
+        "title": "🐞 Fixes",
+        "items": [
+          "Fixed a crash that occurred when reordering views in the sidebar.",
+          "Fixed an issue where Planify didn’t correctly read multiple CalDAV tasks.",
+          "Fixed a bug where labels from a source were not removed after deleting that source.",
+          "Fixed an issue with sidebar filters when using spaces in their names.",
+          "Fixed an issue where Planify didn’t update event data correctly when changes occurred."
+        ]
+      }
     ]
   },
   {
     "version": "4.14.1",
     "date": "2025-09-28",
-    "items": [
-      "Updated project colors for better readability depending on the selected theme.",
-      "Added support and fixed a crash when syncing accounts with more than 2,000 tasks. A progress counter was also added for large synchronizations.",
-      "Updated the placeholder for the completed tasks view.",
-      "Improved task creation flow when \"Keep Adding\" is enabled by disabling the animation and showing a quick notification instead.",
-      "Improved task description editing on small screens by adding a \"See more\" button for long texts. The input field now also loses focus automatically after 6 seconds to allow global keyboard shortcuts to work seamlessly.",
-      "Quick Add now remembers the last selected section when creating a task.",
-      "Quick Add now includes the \"Pinned\" button and removes the limitation of only 3 pinned tasks. Thanks to Adw.WrapBox, pinning is now unlimited.",
-      "Fixed a bug where tasks were not counted correctly when moved via drag and drop.",
-      "Fixed an issue where deleting a source did not remove its associated labels.",
-      "Fixed a bug where tasks did not sync correctly when using Radicale accounts, and another issue where task lists were renamed incorrectly.",
-      "Fixed a bug where manual task ordering did not always place the task in the correct position."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Updated project colors for better readability depending on the selected theme.",
+          "Added support and fixed a crash when syncing accounts with more than 2,000 tasks. A progress counter was also added for large synchronizations.",
+          "Updated the placeholder for the completed tasks view.",
+          "Improved task creation flow when \"Keep Adding\" is enabled by disabling the animation and showing a quick notification instead.",
+          "Improved task description editing on small screens by adding a \"See more\" button for long texts. The input field now also loses focus automatically after 6 seconds to allow global keyboard shortcuts to work seamlessly.",
+          "Quick Add now remembers the last selected section when creating a task.",
+          "Quick Add now includes the \"Pinned\" button and removes the limitation of only 3 pinned tasks. Thanks to Adw.WrapBox, pinning is now unlimited.",
+          "Fixed a bug where tasks were not counted correctly when moved via drag and drop.",
+          "Fixed an issue where deleting a source did not remove its associated labels.",
+          "Fixed a bug where tasks did not sync correctly when using Radicale accounts, and another issue where task lists were renamed incorrectly.",
+          "Fixed a bug where manual task ordering did not always place the task in the correct position."
+        ]
+      }
     ]
   },
   {
     "version": "4.14.0",
     "date": "2025-09-19",
-    "items": [
-      "Rewritten CalDAV backend with support for Radicale, Baïkal, and other CalDAV servers — thanks to @byquanton.",
-      "Fixed memory leaks when completing or deleting tasks, and during CalDAV sync — thanks to @markochk.",
-      "Introduced a new view cache system to automatically free unused memory.",
-      "Added new customizable sidebar filters: Tomorrow, Someday, Recurring, No label, and All tasks.",
-      "Improved synchronization: Planify now respects task order from Nextcloud and Todoist, with a new reordering algorithm.",
-      "Work in progress to make WebKit and Evolution dependencies optional, paving the way for Windows and macOS support — thanks to @byquanton.",
-      "Spell checker support in task descriptions.",
-      "Fixed bug when moving tasks with subtasks in Nextcloud/CalDAV projects.",
-      "Updated themes (Light, Dark, Dark Blue) and refined task design for better readability.",
-      "Labels and indicators for notes, reminders, and subtasks are now aligned to the right of task titles.",
-      "Added a quick-add button to every task list.",
-      "New completion animation and updated sound when finishing tasks.",
-      "Completion notification added, so users can easily review completed tasks."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Rewritten CalDAV backend with support for Radicale, Baïkal, and other CalDAV servers — thanks to @byquanton.",
+          "Fixed memory leaks when completing or deleting tasks, and during CalDAV sync — thanks to @markochk.",
+          "Introduced a new view cache system to automatically free unused memory.",
+          "Added new customizable sidebar filters: Tomorrow, Someday, Recurring, No label, and All tasks.",
+          "Improved synchronization: Planify now respects task order from Nextcloud and Todoist, with a new reordering algorithm.",
+          "Work in progress to make WebKit and Evolution dependencies optional, paving the way for Windows and macOS support — thanks to @byquanton.",
+          "Spell checker support in task descriptions.",
+          "Fixed bug when moving tasks with subtasks in Nextcloud/CalDAV projects.",
+          "Updated themes (Light, Dark, Dark Blue) and refined task design for better readability.",
+          "Labels and indicators for notes, reminders, and subtasks are now aligned to the right of task titles.",
+          "Added a quick-add button to every task list.",
+          "New completion animation and updated sound when finishing tasks.",
+          "Completion notification added, so users can easily review completed tasks."
+        ]
+      }
     ]
   },
   {
     "version": "4.13.4",
     "date": "2025-08-27",
-    "items": [
-      "Fixed back button in right sidebar to hide when no parent task exists. Fixes #1590",
-      "Corrected Turkish translations, added missing entries, and improved consistency.",
-      "Show project title in HeaderBar once main title scrolls out of view. Fixes #1589",
-      "Refined Sources view and removed redundant popover button for improved clarity.",
-      "Replaced Gtk.ToggleButton with Adw.ToggleGroup for modernized view switching.",
-      "Simplified \"Expand All\" and \"Collapse All\" into a single toggle button.",
-      "Added \"reminder\" and \"reminders\" keywords to desktop file for easier app search.",
-      "Quick Add now retains the last used project for faster task creation.",
-      "Redesigned Appearance page and fixed related issues.",
-      "Improved drag-and-drop animations in Widgets.ReorderChild and fixed last-item reorder bug.",
-      "Fixed duplicate sync at startup by adjusting network monitor behavior.",
-      "Fixed drag-and-drop at the end of list by adding dedicated bottom drop area. Fixes #1522",
-      "Added font size selector for improved accessibility. Fixes #1403",
-      "Added weekday/weekend options for recurring tasks and refactored DateTimePicker. Fixes #1671",
-      "Added search entry to project selection dialog when moving tasks.",
-      "Introduced a \"Today\" section in the Scheduled view for better planning. Fixes #1550",
-      "Improved day change detection with periodic 5-minute checks for reliability.",
-      "Added fly-to-target animation for priority shortcuts in QuickAdd.",
-      "Improved handling of literal shortcut characters (@, !, p1–p4) in task titles. Fixes #1535",
-      "Improved Control key detection to reliably trigger \"Create More\". Fixes #1452",
-      "Added keyboard shortcuts help popover to task dialog.",
-      "Introduced MarkdownProcessor class for enhanced markdown rendering in task titles. Fixes #1547 #1556",
-      "Default label now auto-fills when creating tasks inside a label window. Fixes #1525",
-      "Fixed attachment opening issues with improved validation and error handling. Fixes #1485",
-      "Partial support for adaptive windows with small screen improvements."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed back button in right sidebar to hide when no parent task exists. Fixes #1590",
+          "Corrected Turkish translations, added missing entries, and improved consistency.",
+          "Show project title in HeaderBar once main title scrolls out of view. Fixes #1589",
+          "Refined Sources view and removed redundant popover button for improved clarity.",
+          "Replaced Gtk.ToggleButton with Adw.ToggleGroup for modernized view switching.",
+          "Simplified \"Expand All\" and \"Collapse All\" into a single toggle button.",
+          "Added \"reminder\" and \"reminders\" keywords to desktop file for easier app search.",
+          "Quick Add now retains the last used project for faster task creation.",
+          "Redesigned Appearance page and fixed related issues.",
+          "Improved drag-and-drop animations in Widgets.ReorderChild and fixed last-item reorder bug.",
+          "Fixed duplicate sync at startup by adjusting network monitor behavior.",
+          "Fixed drag-and-drop at the end of list by adding dedicated bottom drop area. Fixes #1522",
+          "Added font size selector for improved accessibility. Fixes #1403",
+          "Added weekday/weekend options for recurring tasks and refactored DateTimePicker. Fixes #1671",
+          "Added search entry to project selection dialog when moving tasks.",
+          "Introduced a \"Today\" section in the Scheduled view for better planning. Fixes #1550",
+          "Improved day change detection with periodic 5-minute checks for reliability.",
+          "Added fly-to-target animation for priority shortcuts in QuickAdd.",
+          "Improved handling of literal shortcut characters (@, !, p1–p4) in task titles. Fixes #1535",
+          "Improved Control key detection to reliably trigger \"Create More\". Fixes #1452",
+          "Added keyboard shortcuts help popover to task dialog.",
+          "Introduced MarkdownProcessor class for enhanced markdown rendering in task titles. Fixes #1547 #1556",
+          "Default label now auto-fills when creating tasks inside a label window. Fixes #1525",
+          "Fixed attachment opening issues with improved validation and error handling. Fixes #1485",
+          "Partial support for adaptive windows with small screen improvements."
+        ]
+      }
     ]
   },
   {
     "version": "4.13.2",
     "date": "2025-08-09",
-    "items": [
-      "Fixed all-day events detection to use local time instead of UTC. Fixes #1449",
-      "Updated Bulgarian translation.",
-      "Fixed project view destruction timing during transitions.",
-      "Only allow valid SSL certificates.",
-      "Added option to manually enter Todoist token. Fixes #1481 #1445",
-      "Disabled keyboard shortcuts when Entry regains focus after closing a dialog. Fixes #1543 #1539",
-      "Avoided resetting TextView content when clicking while editing. Fixes #1541",
-      "Limited description text area height and enabled scroll. Fixes #1473",
-      "Fixed placeholder behavior in TextView.",
-      "Simplified time label formatting logic. Fixes #1447",
-      "Added natural sort comparison for strings with numbers. Fixes #1080",
-      "Fixed duplication turning notes into tasks. Fixes #1472",
-      "Improved layout alignment for note-type tasks.",
-      "Fixed Pinboard not updating correctly.",
-      "Added Discord link.",
-      "Show completed tasks below pending tasks with pagination. Fixes #1614 #1565 #1415 #1417"
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed all-day events detection to use local time instead of UTC. Fixes #1449",
+          "Updated Bulgarian translation.",
+          "Fixed project view destruction timing during transitions.",
+          "Only allow valid SSL certificates.",
+          "Added option to manually enter Todoist token. Fixes #1481 #1445",
+          "Disabled keyboard shortcuts when Entry regains focus after closing a dialog. Fixes #1543 #1539",
+          "Avoided resetting TextView content when clicking while editing. Fixes #1541",
+          "Limited description text area height and enabled scroll. Fixes #1473",
+          "Fixed placeholder behavior in TextView.",
+          "Simplified time label formatting logic. Fixes #1447",
+          "Added natural sort comparison for strings with numbers. Fixes #1080",
+          "Fixed duplication turning notes into tasks. Fixes #1472",
+          "Improved layout alignment for note-type tasks.",
+          "Fixed Pinboard not updating correctly.",
+          "Added Discord link.",
+          "Show completed tasks below pending tasks with pagination. Fixes #1614 #1565 #1415 #1417"
+        ]
+      }
     ]
   },
   {
     "version": "4.13.0",
     "date": "2025-07-18",
-    "items": [
-      "Improved task handling in the Today view, including real-time updates and midnight refresh fixes - thanks to @igor-semenov.",
-      "Nextcloud login flow redesigned for better UX and stability - thanks to @byquanton.",
-      "Fixed crashes caused by UTF-8 character handling - thanks to @byquanton.",
-      "Russian translation added — thanks to @Heinrich-XIAO.",
-      "Refactored utility methods and internal cleanup."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Improved task handling in the Today view, including real-time updates and midnight refresh fixes - thanks to @igor-semenov.",
+          "Nextcloud login flow redesigned for better UX and stability - thanks to @byquanton.",
+          "Fixed crashes caused by UTF-8 character handling - thanks to @byquanton.",
+          "Russian translation added — thanks to @Heinrich-XIAO.",
+          "Refactored utility methods and internal cleanup."
+        ]
+      }
     ]
   },
   {
     "version": "4.12.2",
     "date": "2025-06-18",
-    "items": [
-      "Support for underlined text thanks to @Heinrich-XIAO",
-      "Bug fixes and performance improvements."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Support for underlined text thanks to @Heinrich-XIAO",
+          "Bug fixes and performance improvements."
+        ]
+      }
     ]
   },
   {
     "version": "4.11.7",
     "date": "2024-11-15",
-    "items": [
-      "Added feature to verify database integrity",
-      "Bug fixes and performance improvements."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Added feature to verify database integrity",
+          "Bug fixes and performance improvements."
+        ]
+      }
     ]
   },
   {
     "version": "4.11.5",
     "date": "2024-10-14",
-    "items": [
-      "Bug fixes and performance improvements."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Bug fixes and performance improvements."
+        ]
+      }
     ]
   },
   {
     "version": "4.11.4",
     "date": "2024-09-19",
-    "items": [
-      "Added a button to view the sub tasks of a main task when in detail view.",
-      "Bug fixed: do not show task description.",
-      "Bug fixed: task position pinned when moving between projects thanks to @golamrabbiazad."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Added a button to view the sub tasks of a main task when in detail view.",
+          "Bug fixed: do not show task description.",
+          "Bug fixed: task position pinned when moving between projects thanks to @golamrabbiazad."
+        ]
+      }
     ]
   },
   {
     "version": "4.11.2",
     "date": "2024-09-13",
-    "items": [
-      "Fixed bug with the schedule button.",
-      "Fixed bug that opened multiple times Quick Add.",
-      "Spanish translation update thanks to @haggen88.",
-      "French translation update thanks to @rene-coty."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug with the schedule button.",
+          "Fixed bug that opened multiple times Quick Add.",
+          "Spanish translation update thanks to @haggen88.",
+          "French translation update thanks to @rene-coty."
+        ]
+      }
     ]
   },
   {
     "version": "4.11.0",
     "date": "2024-08-28",
-    "items": [
-      "Added feature to collapse sections.",
-      "A task counter per section has been added.",
-      "Pinned tasks are now displayed at the start of each project.",
-      "Added an overdue tasks indicator to the today button.",
-      "New keyboard shortcuts were added to Quick Add, @ to add tags, # to select a project and ! to create a reminder.",
-      "A new view has been added to see completed tasks, sorted by date and the possibility to filter by Sections.",
-      "New task history log added, now it is possible to see when the task was completed, moved between projects or sections.",
-      "Fixed several bugs when doing Drag and Drop.",
-      "Quick Find now opens the task detail when selected.",
-      "Added a preference to enable or disable the use of Markdown in task detail.",
-      "Improved navigation using the keyboard.",
-      "In Quick Add, it is now possible to create a section if it does not exist.",
-      "Added a numerical indicator for the number of attachments.",
-      "Added preference to keep the task detail pane open, making navigation faster.",
-      "The option to repeat a task has been moved to the date and time selection widget, allowing you to create recurring tasks more quickly.",
-      "Fixed several bugs with Nextcloud synchronisation.",
-      "Several design and optimisation improvements, Planify now feels faster and consumes less resources."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Added feature to collapse sections.",
+          "A task counter per section has been added.",
+          "Pinned tasks are now displayed at the start of each project.",
+          "Added an overdue tasks indicator to the today button.",
+          "New keyboard shortcuts were added to Quick Add, @ to add tags, # to select a project and ! to create a reminder.",
+          "A new view has been added to see completed tasks, sorted by date and the possibility to filter by Sections.",
+          "New task history log added, now it is possible to see when the task was completed, moved between projects or sections.",
+          "Fixed several bugs when doing Drag and Drop.",
+          "Quick Find now opens the task detail when selected.",
+          "Added a preference to enable or disable the use of Markdown in task detail.",
+          "Improved navigation using the keyboard.",
+          "In Quick Add, it is now possible to create a section if it does not exist.",
+          "Added a numerical indicator for the number of attachments.",
+          "Added preference to keep the task detail pane open, making navigation faster.",
+          "The option to repeat a task has been moved to the date and time selection widget, allowing you to create recurring tasks more quickly.",
+          "Fixed several bugs with Nextcloud synchronisation.",
+          "Several design and optimisation improvements, Planify now feels faster and consumes less resources."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.8",
     "date": "2024-08-20",
-    "items": [
-      "Fixed bug on TLS certificate that didn't allow to sync with Nextcloud (#1405, #1306)."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug on TLS certificate that didn't allow to sync with Nextcloud (#1405, #1306)."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.7",
     "date": "2024-08-08",
-    "items": [
-      "Support for syncing Nextcloud accounts that use a custom subpath (#1398)."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Support for syncing Nextcloud accounts that use a custom subpath (#1398)."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.6",
     "date": "2024-08-05",
-    "items": [
-      "Fixed a bug that crashed the application when completing tasks with subtasks (#1395).",
-      "Hindi translation update thanks to @Scrambled777."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed a bug that crashed the application when completing tasks with subtasks (#1395).",
+          "Hindi translation update thanks to @Scrambled777."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.5",
     "date": "2024-08-02",
-    "items": [
-      "German translation update thanks to @McBaumwolle."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "German translation update thanks to @McBaumwolle."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.4",
     "date": "2024-08-01",
-    "items": [
-      "Fixed bug that did not allow to see the completed tasks (#1386).",
-      "Support for syncing Nextcloud accounts that use a custom port (#1385)."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug that did not allow to see the completed tasks (#1386).",
+          "Support for syncing Nextcloud accounts that use a custom port (#1385)."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.3",
     "date": "2024-07-31",
-    "items": [
-      "Dutch translation update thanks to @Gert-dev.",
-      "German translation update thanks to @McBaumwolle."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Dutch translation update thanks to @Gert-dev.",
+          "German translation update thanks to @McBaumwolle."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.2",
     "date": "2024-07-30",
-    "items": [
-      "Fixed bug that does not show synchronised accounts correctly #1380."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug that does not show synchronised accounts correctly #1380."
+        ]
+      }
     ]
   },
   {
     "version": "4.10.0",
     "date": "2024-07-29",
-    "items": [
-      "Support for multiple sync sources: Integrate more than two Todoist or Nextcloud accounts.",
-      "Fixed visual bug where dragging an element leaves an empty line.",
-      "Portuguese translation update thanks to @godinhoana54.",
-      "Hindi translation update thanks to @Scrambled777.",
-      "Spanish translation update thanks to @haggen88."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Support for multiple sync sources: Integrate more than two Todoist or Nextcloud accounts.",
+          "Fixed visual bug where dragging an element leaves an empty line.",
+          "Portuguese translation update thanks to @godinhoana54.",
+          "Hindi translation update thanks to @Scrambled777.",
+          "Spanish translation update thanks to @haggen88."
+        ]
+      }
     ]
   },
   {
     "version": "4.9.0",
     "date": "2024-07-11",
-    "items": [
-      "Added feature to switch between task and note.",
-      "Added a task change history feature.",
-      "Fixed bug when importing backup and not recovering labels.",
-      "Hindi translation update thanks to @Scrambled777.",
-      "Koren translation added thanks to @myunsyeya.",
-      "Spanish translation update thanks to @haggen88."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Added feature to switch between task and note.",
+          "Added a task change history feature.",
+          "Fixed bug when importing backup and not recovering labels.",
+          "Hindi translation update thanks to @Scrambled777.",
+          "Koren translation added thanks to @myunsyeya.",
+          "Spanish translation update thanks to @haggen88."
+        ]
+      }
     ]
   },
   {
     "version": "4.8.4",
     "date": "2024-06-23",
-    "items": [
-      "Planify now sends reminder notifications when you create a task with a specific time.",
-      "Fixed bug that removed the description of a task when changing a value in the side view.",
-      "Fixed bug when selecting weekly repeat changes the selected date and time.",
-      "Fixed bug when sorting completed tasks.",
-      "Hindi translation update thanks to @Scrambled777.",
-      "Dutch translation update thanks to @Gert-dev."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Planify now sends reminder notifications when you create a task with a specific time.",
+          "Fixed bug that removed the description of a task when changing a value in the side view.",
+          "Fixed bug when selecting weekly repeat changes the selected date and time.",
+          "Fixed bug when sorting completed tasks.",
+          "Hindi translation update thanks to @Scrambled777.",
+          "Dutch translation update thanks to @Gert-dev."
+        ]
+      }
     ]
   },
   {
     "version": "4.8.2",
     "date": "2024-06-03",
-    "items": [
-      "Fixed bug not showing overdue tasks."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug not showing overdue tasks."
+        ]
+      }
     ]
   },
   {
     "version": "4.8",
     "date": "2024-05-31",
-    "items": [
-      "Markdown Support in Task Descriptions.",
-      "Markdown Support in Task Titles.",
-      "New All Tasks View.",
-      "Expand or Collapse Tasks Functionality.",
-      "French translation update thanks to @rene-coty.",
-      "Spanish translation update thanks to @haggen88.",
-      "Chinese translations update thanks to @FlysoftBeta.",
-      "Hindi translation update thanks to @Scrambled777."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Markdown Support in Task Descriptions.",
+          "Markdown Support in Task Titles.",
+          "New All Tasks View.",
+          "Expand or Collapse Tasks Functionality.",
+          "French translation update thanks to @rene-coty.",
+          "Spanish translation update thanks to @haggen88.",
+          "Chinese translations update thanks to @FlysoftBeta.",
+          "Hindi translation update thanks to @Scrambled777."
+        ]
+      }
     ]
   },
   {
     "version": "4.7.6",
     "date": "2024-05-20",
-    "items": [
-      "Fixed bug when editing a label",
-      "Fixed bug when downloading a backup",
-      "Updated Translations for Hindi"
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug when editing a label",
+          "Fixed bug when downloading a backup",
+          "Updated Translations for Hindi"
+        ]
+      }
     ]
   },
   {
     "version": "4.7.4",
     "date": "2024-05-18",
-    "items": [
-      "Support for Libadwaita 1.5 and Adaptive Dialogs",
-      "Design, Usability, and Performance Improvements",
-      "Updated Translations for Hindi and Chinese"
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Support for Libadwaita 1.5 and Adaptive Dialogs",
+          "Design, Usability, and Performance Improvements",
+          "Updated Translations for Hindi and Chinese"
+        ]
+      }
     ]
   },
   {
     "version": "4.7.2",
     "date": "2024-05-11",
-    "items": [
-      "Inbox as Independent Project: We've completely rebuilt the functionality of Inbox. Now, it's an independent project with the ability to move your tasks between different synchronized services. The Inbox is the default place to add new tasks, allowing you to quickly get your ideas out of your head and then plan them when you're ready.",
-      "Enhanced Task Duplication: When you duplicate a task now, all subtasks and labels are automatically duplicated, saving you time and effort in managing your projects.",
-      "Duplication of Sections and Projects: You can now easily duplicate entire sections and projects, making it easier to create new projects based on existing structures.",
-      "Improvements in Quick Add: We've improved the usability of Quick Add. Now, the \"Create More\" option is directly displayed in the user interface, making it easier to visualize and configure your new tasks.",
-      "Improvements on Small Screens: For those working on devices with small screens, we've enhanced the user experience to ensure smooth and efficient navigation.",
-      "Project Expiry Date: Your project's expiry date now clearly shows the remaining days, helping you keep track of your deadlines more effectively.",
-      "Archiving of Projects and Sections: You can now archive entire projects and sections! This feature helps you keep your workspace organized and clutter-free."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Inbox as Independent Project: We've completely rebuilt the functionality of Inbox. Now, it's an independent project with the ability to move your tasks between different synchronized services. The Inbox is the default place to add new tasks, allowing you to quickly get your ideas out of your head and then plan them when you're ready.",
+          "Enhanced Task Duplication: When you duplicate a task now, all subtasks and labels are automatically duplicated, saving you time and effort in managing your projects.",
+          "Duplication of Sections and Projects: You can now easily duplicate entire sections and projects, making it easier to create new projects based on existing structures.",
+          "Improvements in Quick Add: We've improved the usability of Quick Add. Now, the \"Create More\" option is directly displayed in the user interface, making it easier to visualize and configure your new tasks.",
+          "Improvements on Small Screens: For those working on devices with small screens, we've enhanced the user experience to ensure smooth and efficient navigation.",
+          "Project Expiry Date: Your project's expiry date now clearly shows the remaining days, helping you keep track of your deadlines more effectively.",
+          "Archiving of Projects and Sections: You can now archive entire projects and sections! This feature helps you keep your workspace organized and clutter-free."
+        ]
+      }
     ]
   },
   {
     "version": "4.7",
     "date": "2024-05-01",
-    "items": [
-      "Added feat to filter to-dos within a project.",
-      "Added feat to attach attachments to a task.",
-      "Added feat to play a sound when completing a task  (if you want to).",
-      "Fixed bug that duplicated projects when dragging into a sub-project (#1252).",
-      "Fixed a bug when dragging a subtask out of a section and dragging it back in, the subtask would disappear (#1253).",
-      "Hindi translation update thanks to @Scrambled777.",
-      "Bulgarian translation added thanks to @twlvnn."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Added feat to filter to-dos within a project.",
+          "Added feat to attach attachments to a task.",
+          "Added feat to play a sound when completing a task (if you want to).",
+          "Fixed bug that duplicated projects when dragging into a sub-project (#1252).",
+          "Fixed a bug when dragging a subtask out of a section and dragging it back in, the subtask would disappear (#1253).",
+          "Hindi translation update thanks to @Scrambled777.",
+          "Bulgarian translation added thanks to @twlvnn."
+        ]
+      }
     ]
   },
   {
     "version": "4.6",
     "date": "2024-04-15",
-    "items": [
-      "Now you can sort tasks in the Today view.",
-      "We've added a new detailed task view on the sidebar when opening a task in Board view.",
-      "We've introduced the ability to delete completed tasks.",
-      "You can now use the Ctrl key when creating a task to continue adding.",
-      "We've fixed a bug when moving tasks between projects and sections.",
-      "We've addressed an animation bug when adding subtasks.",
-      "Brazilian Portuguese translation has been updated, thanks to @Penfore.",
-      "Spanish translation has been updated, thanks to @d0vi."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Now you can sort tasks in the Today view.",
+          "We've added a new detailed task view on the sidebar when opening a task in Board view.",
+          "We've introduced the ability to delete completed tasks.",
+          "You can now use the Ctrl key when creating a task to continue adding.",
+          "We've fixed a bug when moving tasks between projects and sections.",
+          "We've addressed an animation bug when adding subtasks.",
+          "Brazilian Portuguese translation has been updated, thanks to @Penfore.",
+          "Spanish translation has been updated, thanks to @d0vi."
+        ]
+      }
     ]
   },
   {
     "version": "4.5.12",
     "date": "2024-03-29",
-    "items": [
-      "Fixed bug when syncing on Nextcloud.",
-      "Dutch translation update thanks to @Gert-dev.",
-      "Spanish translation update thanks to @haggen88.",
-      "German translation update thanks to @bestlinuxgamers.",
-      "Hindi translation update thanks to @Scrambled777."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug when syncing on Nextcloud.",
+          "Dutch translation update thanks to @Gert-dev.",
+          "Spanish translation update thanks to @haggen88.",
+          "German translation update thanks to @bestlinuxgamers.",
+          "Hindi translation update thanks to @Scrambled777."
+        ]
+      }
     ]
   },
   {
     "version": "4.5.11",
     "date": "2024-03-28",
-    "items": [
-      "Improved performance when using the Completed view.",
-      "Added the option to close an open task with the ESC key.",
-      "Added the option to delete a completed task from the context menu.",
-      "The sync keyboard shortcut also syncs your Nextcloud account.",
-      "Fixed error when viewing calendar event as a task in Nextcloud.",
-      "Hindu translations added thanks to Nitin."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Improved performance when using the Completed view.",
+          "Added the option to close an open task with the ESC key.",
+          "Added the option to delete a completed task from the context menu.",
+          "The sync keyboard shortcut also syncs your Nextcloud account.",
+          "Fixed error when viewing calendar event as a task in Nextcloud.",
+          "Hindu translations added thanks to Nitin."
+        ]
+      }
     ]
   },
   {
     "version": "4.5.10",
     "date": "2024-03-26",
-    "items": [
-      "Tomorrow, Untagged, Repeat and Anytime filter added from Quick Search.",
-      "Completed view added to the sidebar.",
-      "Dutch translations added thanks to @Gert-dev.",
-      "French translation update thanks to @rene-coty.",
-      "Fixed bug with translations not being displayed in Quick Add.",
-      "Fixed bug when syncing uncolored task list in Nextcloud."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Tomorrow, Untagged, Repeat and Anytime filter added from Quick Search.",
+          "Completed view added to the sidebar.",
+          "Dutch translations added thanks to @Gert-dev.",
+          "French translation update thanks to @rene-coty.",
+          "Fixed bug with translations not being displayed in Quick Add.",
+          "Fixed bug when syncing uncolored task list in Nextcloud."
+        ]
+      }
     ]
   },
   {
     "version": "4.5.8",
     "date": "2024-03-21",
-    "items": [
-      "Fixed bug that icons are not displayed in Quick Add."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug that icons are not displayed in Quick Add."
+        ]
+      }
     ]
   },
   {
     "version": "4.5.6",
     "date": "2024-03-20",
-    "items": [
-      "A URL validation was added when syncing with Nextcloud",
-      "The Pinboard view can now be selected as the homepage",
-      "Fixed bug that broke the application when adding a task (#1196 #1148 #1129)",
-      "Fixed bug where the completion icon was not displayed",
-      "Fixed bug that did not update tasks in the Pinboard view",
-      "Fixed bug that displayed the incorrect date format in the Scheduled view"
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "A URL validation was added when syncing with Nextcloud",
+          "The Pinboard view can now be selected as the homepage",
+          "Fixed bug that broke the application when adding a task (#1196 #1148 #1129)",
+          "Fixed bug where the completion icon was not displayed",
+          "Fixed bug that did not update tasks in the Pinboard view",
+          "Fixed bug that displayed the incorrect date format in the Scheduled view"
+        ]
+      }
     ]
   },
   {
     "version": "4.5.4",
     "date": "2024-03-18",
-    "items": [
-      "Improved design and new UI icons.",
-      "It is now possible to mark a task as Pinned from the context menu.",
-      "Fixed bug that improves CalDAV sync.",
-      "Spanish translations added thanks to @haggen88.",
-      "French translation update thanks to @rene-coty."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Improved design and new UI icons.",
+          "It is now possible to mark a task as Pinned from the context menu.",
+          "Fixed bug that improves CalDAV sync.",
+          "Spanish translations added thanks to @haggen88.",
+          "French translation update thanks to @rene-coty."
+        ]
+      }
     ]
   },
   {
     "version": "4.5.2",
     "date": "2024-03-04",
-    "items": [
-      "Fixed bug that improves CalDAV sync.",
-      "Fixed bug when moving tasks.",
-      "Fixed bug where task disappeared when dragging from Today views to a project."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed bug that improves CalDAV sync.",
+          "Fixed bug when moving tasks.",
+          "Fixed bug where task disappeared when dragging from Today views to a project."
+        ]
+      }
     ]
   },
   {
     "version": "4.5.1",
     "date": "2024-03-01",
-    "items": [
-      "Fixed adding description from Quick Add."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed adding description from Quick Add."
+        ]
+      }
     ]
   },
   {
     "version": "4.5",
     "date": "2024-02-20",
-    "items": [
-      "Nextcloud integration is available.",
-      "Snap support thanks to @soumyaDghosh",
-      "Option to migrate tasks from Planner",
-      "Redesigned date and time selection widget",
-      "It is now possible to move tasks by dragging them to the task list",
-      "Option to show completed subtasks always",
-      "Added option to hide sections."
+    "summary": [
+      "Planify 4.5 is here, design improvements and new features available."
+    ],
+    "sections": [
+      {
+        "title": "What’s New",
+        "items": [
+          "Nextcloud integration is available.",
+          "Snap support thanks to @soumyaDghosh",
+          "Option to migrate tasks from Planner",
+          "Redesigned date and time selection widget",
+          "It is now possible to move tasks by dragging them to the task list",
+          "Option to show completed subtasks always",
+          "Added option to hide sections."
+        ]
+      },
+      {
+        "title": "Bug Fixed and Translations",
+        "items": [
+          "German translation add thanks to @bestlinuxgamers",
+          "Russian translation update thanks to @hachikoharuno",
+          "Turkish translation update thanks to @sabriunal",
+          "Bugs fixed #1123, #1122, #1121, #1106, #1126, #1113"
+        ]
+      }
     ]
   },
   {
     "version": "4.4",
     "date": "2024-01-10",
-    "items": [
-      "Improved drag-and-drop sorting: Added a new animation and a new way of sorting making it cleaner and easier.",
-      "Support for sub-projects: Create a sub-project just by dragging and dropping or by using the magic button and dropping into the parent project.",
-      "Magic Button: Just drag and drop to add tasks wherever you want and in the order you want.",
-      "Board View: Have an overview of your tasks without losing sight of the details.",
-      "Using Adw.OverlaySplitView to have a collapsible sidebar.",
-      "Sections are now created from a Dialog and support color and a description.",
-      "Parent and child tasks: It is now easier to create subtasks, just drag the child task to the parent task and drop it.",
-      "New preference to configure whether to add the task at the beginning or end of the list.",
-      "Quick Add now allows you to select the target section.",
-      "Improved integration with Todoist, now allows you to create tasks with strange character content.",
-      "The description of a project is now editable instead of using a Dialog.",
-      "The design of the reminder creation has been improved."
+    "summary": [
+      "Planify 4.4 is here, design improvements and new features available."
+    ],
+    "sections": [
+      {
+        "title": "What’s New",
+        "items": [
+          "Improved drag-and-drop sorting: Added a new animation and a new way of sorting making it cleaner and easier.",
+          "Support for sub-projects: Create a sub-project just by dragging and dropping or by using the magic button and dropping into the parent project.",
+          "Magic Button: Just drag and drop to add tasks wherever you want and in the order you want.",
+          "Board View: Have an overview of your tasks without losing sight of the details.",
+          "Using Adw.OverlaySplitView to have a collapsible sidebar.",
+          "Sections are now created from a Dialog and support color and a description.",
+          "Parent and child tasks: It is now easier to create subtasks, just drag the child task to the parent task and drop it.",
+          "New preference to configure whether to add the task at the beginning or end of the list.",
+          "Quick Add now allows you to select the target section.",
+          "Improved integration with Todoist, now allows you to create tasks with strange character content.",
+          "The description of a project is now editable instead of using a Dialog.",
+          "The design of the reminder creation has been improved."
+        ]
+      },
+      {
+        "title": "Bug Fixed and Translations",
+        "items": [
+          "Portugués translations thanks to @godinhoana54.",
+          "Russian translation update thanks to @hachikoharuno.",
+          "Turkish translation update thanks to @sabriunal.",
+          "Bugs fixed #1089, #1081, #1099, #1087, #1009, #1008, #1007."
+        ]
+      }
     ]
   },
   {
     "version": "4.3.2",
     "date": "2023-12-20",
-    "items": [
-      "Fixed the functionality of adding tags."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Fixed the functionality of adding tags."
+        ]
+      }
     ]
   },
   {
     "version": "4.3.1",
     "date": "2023-12-19",
-    "items": [
-      "Russian translations thanks to @hachikoharuno.",
-      "French translation update thanks to @rene-coty."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Russian translations thanks to @hachikoharuno.",
+          "French translation update thanks to @rene-coty."
+        ]
+      }
     ]
   },
   {
     "version": "4.3",
     "date": "2023-12-18",
-    "items": [
-      "Quick Add Improvements: Now supports project selection, due date, priority, labels and pinned.",
-      "Sidebar filter settings: It is now possible to re-order, hide filters and the task cutter.",
-      "Backup support: It is now possible to create a backup copy and import it from somewhere else. Planify will import all your tasks and settings.",
-      "Offline support for Todoist: You were without internet, keep using Planify with Todoist, the tasks will be saved locally and synchronized when the connection returns."
+    "summary": [
+      "Planify 4.3 is here, design improvements and new features available."
+    ],
+    "sections": [
+      {
+        "title": "What’s New",
+        "items": [
+          "Quick Add Improvements: Now supports project selection, due date, priority, labels and pinned.",
+          "Sidebar filter settings: It is now possible to re-order, hide filters and the task cutter.",
+          "Backup support: It is now possible to create a backup copy and import it from somewhere else. Planify will import all your tasks and settings.",
+          "Offline support for Todoist: You were without internet, keep using Planify with Todoist, the tasks will be saved locally and synchronized when the connection returns."
+        ]
+      },
+      {
+        "title": "Bug Fixed and Translations",
+        "items": [
+          "Russian translations thanks to @hachikoharuno.",
+          "Fix typos in welcome project #1079 thanks to @Jaques22.",
+          "Fixed error when displaying color in calendar events.",
+          "Bugs fixed #1076, #1073."
+        ]
+      }
     ]
   },
   {
     "version": "4.2.1",
     "date": "2023-12-11",
-    "items": [
-      "French translation update thanks to @rene-coty.",
-      "Bugs fixed #1071."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "French translation update thanks to @rene-coty.",
+          "Bugs fixed #1071."
+        ]
+      }
     ]
   },
   {
     "version": "4.2",
     "date": "2023-12-10",
-    "items": [
-      "Icon size update.",
-      "Custom decoration layout support.",
-      "Improved colors in light theme.",
-      "Sort to-dos by project available.",
-      "Ability to configure or decrease the size of the sidebar.",
-      "Available configuration to change the start day of the week in the calendar.",
-      "Added the functionality to select the home page.",
-      "Bugs fixed #1053, #1026, #1042, #1041, #1037, #1035, #1015, #1001, #995, #946, #1055."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Icon size update.",
+          "Custom decoration layout support.",
+          "Improved colors in light theme.",
+          "Sort to-dos by project available.",
+          "Ability to configure or decrease the size of the sidebar.",
+          "Available configuration to change the start day of the week in the calendar.",
+          "Added the functionality to select the home page.",
+          "Bugs fixed #1053, #1026, #1042, #1041, #1037, #1035, #1015, #1001, #995, #946, #1055."
+        ]
+      }
     ]
   },
   {
     "version": "4.1.4",
     "date": "2023-12-05",
-    "items": [
-      "Dark mode bug fix.",
-      "Design and UX changes.",
-      "Migration to libadwaita 1.4.",
-      "Bug fixes and performance improvement."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Dark mode bug fix.",
+          "Design and UX changes.",
+          "Migration to libadwaita 1.4.",
+          "Bug fixes and performance improvement."
+        ]
+      }
     ]
   },
   {
     "version": "4.1.1",
     "date": "2023-06-27",
-    "items": [
-      "Bug #1019 fixed.",
-      "Chinese translations thanks to @Fr4nk1in-USTC.",
-      "French translation update thanks to @rene-coty.",
-      "Bug fixes and performance improvement."
+    "summary": [],
+    "sections": [
+      {
+        "title": null,
+        "items": [
+          "Bug #1019 fixed.",
+          "Chinese translations thanks to @Fr4nk1in-USTC.",
+          "French translation update thanks to @rene-coty.",
+          "Bug fixes and performance improvement."
+        ]
+      }
     ]
   },
   {
     "version": "4.1",
     "date": "2023-06-23",
-    "items": [
-      "Planify has a new icon thanks to Tobias Bernard.",
-      "Quick Add is available, quickly add tasks from anywhere on your desktop with a simple keyboard shortcut, set it from Preferences → Quick Add",
-      "Preferences page redesigned.",
-      "The preferences to run in the background and run at startup are available.",
-      "The error that did not allow to see the calendar events was solved.",
-      "Added the preference to create tutorial project.",
-      "Bug fixes and performance improvement."
+    "summary": [],
+    "sections": [
+      {
+        "title": "Planify 4.1 here it is!",
+        "items": [
+          "Planify has a new icon thanks to Tobias Bernard.",
+          "Quick Add is available, quickly add tasks from anywhere on your desktop with a simple keyboard shortcut, set it from Preferences → Quick Add",
+          "Preferences page redesigned.",
+          "The preferences to run in the background and run at startup are available.",
+          "The error that did not allow to see the calendar events was solved.",
+          "Added the preference to create tutorial project.",
+          "Bug fixes and performance improvement."
+        ]
+      }
     ]
   },
   {
     "version": "4.0",
     "date": "2023-05-26",
-    "items": []
+    "summary": [
+      "Initial release"
+    ],
+    "sections": []
   }
 ]
